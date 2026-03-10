@@ -48,6 +48,7 @@ void MyArray::setArray(int value) {
     }
 }
 bool MyArray::setRandom(int firstValue, int secondValue) {
+    int i = 0;
     int low = 0; 
     int high = 0;
     int range = 0;
@@ -61,7 +62,7 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
             high = secondValue;
         } else {
             low = secondValue;
-            hight = firstValue;
+            high = firstValue;
         }
         
         range = high - low + 1;
