@@ -73,4 +73,13 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
     }
     return success;
 }
+int MyArray::getElement(int){
+    int value = 0;
+    
+    if (index >= 0 && index < size) {
+        value = array[index]'
+    }
+    
+    return value;
+}
     
