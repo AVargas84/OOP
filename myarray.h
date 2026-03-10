@@ -13,7 +13,7 @@ private:
     int size;
 
 public:
-    MyArray(int)
+    MyArray(int);
     ~MyArray();
 };
 #endif MYARRAY_H
