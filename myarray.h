@@ -18,6 +18,7 @@ public:
     int getSize();
     void printArray();
     void setArray(int);
+    bool setRandom(int, int);
 };
 #endif /* MYARRAY_H */
 

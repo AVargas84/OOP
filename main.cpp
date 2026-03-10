@@ -40,15 +40,13 @@ int main() {
         std::cout << std::endl;
 
 
-        /*
-         * TODO create setArray
-         * TODO and uncomment this code to test
-         *
+    
+      
         arr->setArray(50);
         std::cout << "Array after setting all elements to 50:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
-        */
+     
 
         /*
          * TODO create setRandom
