@@ -10,17 +10,8 @@ int main() {
 
     bool okay = false; // used to track if array creation was successful
 
-    /* TODO create MyArray class STUB in myarray.h and myarray.cpp
-     * TODO then uncomment this code to test
-     *
     MyArray *arr = nullptr; // create outside try/catch scope
-     */
-    //create an instance of MyArray with a bad value
-
-    /*
-     * TODO create the constructor in main.cpp and then
-     * TODO uncomment this code to test array creation and exception handling.
-     *
+  
     try {
         arr = new MyArray(0); // This should throw an exception
         okay = true;
@@ -35,7 +26,6 @@ int main() {
     } catch (int e) {
         std::cout << "Caught exception: Invalid array size " << e << std::endl;
     }
-    */
 
 
     if (okay) { /* this is a clumsy way to handle this, but it works for demonstration
