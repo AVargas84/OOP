@@ -6,7 +6,6 @@
 ******************************************************* */
 #include "myarray.h"
 #include <iostream>
-#include <cstblid>
 
 MyArray::MyArray(int s) {
     if (s<=0) {

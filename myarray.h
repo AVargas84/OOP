@@ -15,6 +15,6 @@ private:
 public:
     MyArray(int)
     ~MyArray();
-
+};
 #endif MYARRAY_H
 
