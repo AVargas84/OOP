@@ -25,25 +25,19 @@ MyArray::~MyArray() {
 }
 
 int MyArray::getSize() {
-    int currentSize = size;
-    return currentSize;
+  return size;
 }
 
 void MyArray::printArray() {
-    int lastIndex = size -1;
     int i = 0;
     
     std::cout << "[";
     
     for (i = 0; i < size; i++) {
-        std::cout << array[i];
-        
-        if (i < lastIndex) {
-            std::cout << " ";
-        }
+        std::cout << array[i] << " ";
     }
     
-    std::cout << "]" << std::endl;
+    std::cout << "\b]" << std::endl;
 }
 
 void MyArray::setArray(int value) {
@@ -52,5 +46,30 @@ void MyArray::setArray(int value) {
     for (i = 0; i < size; i++) {
         array[i] = value;
     }
+}
+bool MyArray::setRandom(int firstValue, int secondValue) {
+    int low = 0; 
+    int high = 0;
+    int range = 0;
+    bool success = true;
+    
+    if (firstValue == secondValue) {
+        setArray(firstValue);
+    } else {
+        if (firstValue < secondValue) {
+            low = firstValue;
+            high = secondValue;
+        } else {
+            low = secondValue;
+            hight = firstValue;
+        }
+        
+        range = high - low + 1;
+        
+        for (i = 0; i < size; i++) {
+            array[i] = rand() % range + low;
+        }
+    }
+    return success;
 }
     
