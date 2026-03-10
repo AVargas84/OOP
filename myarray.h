@@ -19,7 +19,9 @@ public:
     void printArray();
     void setArray(int);
     bool setRandom(int, int);
-    int setElement(int);
+    int getElement(int);
+    bool setElement(int, int);
+  
 };
 #endif /* MYARRAY_H */
 
