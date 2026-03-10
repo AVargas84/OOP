@@ -33,7 +33,7 @@ void MyArray::printArray() {
     int lastIndex = size -1;
     int i = 0;
     
-    std::cout << "["
+    std::cout << "[";
     
     for (i = 0; i < size; i++) {
         std::cout << array[i];

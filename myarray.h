@@ -17,6 +17,7 @@ public:
     ~MyArray();
     int getSize();
     void printArray();
+    void setArray(int);
 };
 #endif /* MYARRAY_H */
 
