@@ -47,11 +47,6 @@ int main() {
         arr->printArray();
         std::cout << std::endl;
      
-
-        /*
-         * TODO create setRandom
-         * TODO and uncomment this code to test
-         *
         arr->setRandom(-2, 4);
         std::cout << "Array after setting random values from -2 to 4:" << std::endl;
         arr->printArray();
@@ -68,7 +63,7 @@ int main() {
         std::cout << "Array after setting random values from 1 to 100:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
-        */
+  
 
         /*
          * TODO create getElement
