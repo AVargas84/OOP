@@ -46,4 +46,11 @@ void MyArray::printArray() {
     std::cout << "]" << std::endl;
 }
 
+void MyArray::setArray(int value) {
+    int i = 0;
+    
+    for (i = 0; i < size; i++) {
+        array[i] = value;
+    }
+}
     
