@@ -34,14 +34,10 @@ int main() {
                  * also note, we use literals here for demonstration purposes ONLY.
                  * normally we would use named constants or variables. */
         
-        /*
-         * TODO create getSize, printArray
-         * TODO and uncomment this code to test
-         *
+
         std::cout << "Array of size " << arr->getSize() << " created." << std::endl;
         arr->printArray();
         std::cout << std::endl;
-        */
 
 
         /*
