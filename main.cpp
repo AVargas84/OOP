@@ -65,10 +65,6 @@ int main() {
         std::cout << std::endl;
   
 
-        /*
-         * TODO create getElement
-         * TODO and uncomment this code to test
-         *
         int firstElement = arr->getElement(0);
         std::cout << "First element: " << firstElement << std::endl;
 
@@ -81,7 +77,7 @@ int main() {
         int randomElement = arr->getElement(randomIndex);
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
-        */
+   
 
         /*
         * TODO create setElement
