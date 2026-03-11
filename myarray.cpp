@@ -6,9 +6,10 @@
 ******************************************************* */
 #include "myarray.h"
 #include <iostream>
+#include <cstdlib>
 
 MyArray::MyArray(int s) {
-    if (s<=0) {
+    if (s <= 0) {
         throw s;
     }
     
@@ -117,12 +118,12 @@ int MyArray::mean() {
 
 bool MyArray::reverseArray() {
     int left = 0;
-    int right = size -1;
+    int right = size - 1;
     int temp = 0;
     bool success = true;
     
     for (left = 0; left < size / 2; left++) {
-        right = size -1 - left;
+        right = size - 1 - left;
         
         temp = array[left];
         array[left] = array[right];
