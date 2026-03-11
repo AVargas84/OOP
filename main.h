@@ -1,6 +1,8 @@
-/***************************
-* your comment header here
- * *************************/
+/* *****************************************************
+* Name: Adrian Vargas
+* Assignment: OOP
+* Purpose: main.h includes standard libraries required by main.cpp
+******************************************************* */
 
 #ifndef MAIN_H
 #define MAIN_H
