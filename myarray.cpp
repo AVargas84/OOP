@@ -115,3 +115,19 @@ int MyArray::mean() {
     return average;
 }
 
+bool MyArray::reverseArray() {
+    int left = 0;
+    int right = size -1;
+    int temp = 0;
+    bool success = true;
+    
+    for (left = 0; left < size / 2; left++) {
+        right = size -1 - left;
+        
+        temp = array[left];
+        array[left] = array[right];
+        array[right] = temp;
+    }
+    
+    return success;
+}
