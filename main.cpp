@@ -1,6 +1,12 @@
-/***************************
-* your comment header here
- * *************************/
+/* *****************************************************
+* Name: Adrian Vargas
+* Assignment: OOP
+* Purpose: This program demonstrates object oriented programming concepts in C++ by 
+* implementing a custom MyArray class. The programm dynamically creates an
+* integer array using a constructor, performs operations on the array including
+* setting values, generating random numbers, retrieving and modifying elements,
+* calculating the sum and mean, reversing the array, and displaying the results.
+******************************************************* */
 
 #include "main.h"
 
