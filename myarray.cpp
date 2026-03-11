@@ -82,4 +82,15 @@ int MyArray::getElement(int index) {
     
     return value;
 }
+
+bool MyArray::setElement(int value, int index) {
+    bool success = false;
+    
+    if (index >= 0 && index < size){
+        array[index] = value;
+        success = true;
+    }
+    
+    return success;
+}
     
