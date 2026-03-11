@@ -21,6 +21,9 @@ public:
     bool setRandom(int, int);
     int getElement(int);
     bool setElement(int, int);
+    int sum();
+    int mean();
+    
   
 };
 #endif /* MYARRAY_H */
