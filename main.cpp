@@ -104,16 +104,11 @@ int main() {
         std::cout << "Mean of array elements: " << mean_value << std::endl;
         std::cout << std::endl;
        
-
-        /*
-        * TODO create reverseArray
-        * TODO and uncomment this code to test
-        *
         arr->reverseArray();
         std::cout << "Array after reversing:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
-        */
+       
     } else {
         std::cout << "Array creation failed. Exiting program." << std::endl;
     }
