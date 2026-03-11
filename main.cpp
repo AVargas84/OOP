@@ -79,10 +79,6 @@ int main() {
         std::cout << std::endl;
    
 
-        /*
-        * TODO create setElement
-        * TODO and uncomment this code to test
-        *
         arr->setElement(999, 0);
         std::cout << "Array after setting first element to 999:" << std::endl;
         arr->printArray();
@@ -99,7 +95,7 @@ int main() {
         std::cout << "Array after setting element at index " << randomIndex << " to 777:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
-        */
+    
 
         /*
         * TODO create sum and mean
