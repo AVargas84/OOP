@@ -93,4 +93,25 @@ bool MyArray::setElement(int value, int index) {
     
     return success;
 }
+
+int MyArray::sum() {
+    int total = 0;
+    int i = 0;
     
+    for (i = 0; i < size; i++){
+        total = total + array[i];
+    }
+    
+    return total;
+}
+
+int MyArray::mean() {
+    int average = 0;
+    int total = 0;
+    
+    total = sum();
+    average = total/size;
+    
+    return average;
+}
+
