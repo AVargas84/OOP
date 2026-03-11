@@ -105,5 +105,5 @@ int main() {
     } else {
         std::cout << "Array creation failed. Exiting program." << std::endl;
     }
-        return 0;
+  return 0;
 }
