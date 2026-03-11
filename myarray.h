@@ -23,6 +23,7 @@ public:
     bool setElement(int, int);
     int sum();
     int mean();
+    bool reverseArray();
     
   
 };
