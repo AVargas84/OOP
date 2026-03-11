@@ -97,17 +97,13 @@ int main() {
         std::cout << std::endl;
     
 
-        /*
-        * TODO create sum and mean
-        * TODO and uncomment this code to test
-        *
         int total = arr->sum();
         std::cout << "Sum of array elements: " << total << std::endl;
         // the mean of the array
         int mean_value = arr->mean();
         std::cout << "Mean of array elements: " << mean_value << std::endl;
         std::cout << std::endl;
-        */
+       
 
         /*
         * TODO create reverseArray
