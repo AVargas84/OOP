@@ -9,6 +9,17 @@
 #include <cstdlib>
 
 MyArray::MyArray(int s) {
+/* *************************
+* This constructor initializes a MyArray object by allocating
+* dynamic memory for an integer array of a specified size and
+* setting all elements to zero.
+*
+* @param (s) : size of the array to allocate
+* @return (na) : constructors do not return values
+* @exception (int) : throws the size if the provided size is
+* less than or equal to zero
+* @note na : na
+************************* */
     if (s <= 0) {
         throw s;
     }
@@ -21,15 +32,42 @@ MyArray::MyArray(int s) {
         array[i] = 0;
     }
 }
+
 MyArray::~MyArray() {
+/* *************************
+* This destructor releases the dynamically allocated memory
+* used by the array when the MyArray object is destroyed.
+*
+* @param na : na
+* @return na : na
+* @exception na : na
+* @note Prevents memory leaks
+************************* */
     delete[] array;
 }
 
 int MyArray::getSize() {
+/* *************************
+* This function returns the number of elements in the array.
+*
+* @param na : na
+* @return (int) : size of the array
+* @exception na : na
+* @note na : na
+************************* */
   return size;
 }
 
 void MyArray::printArray() {
+/* *************************
+* This function prints the contents of the array to the
+* console in a formatted list surrounded by brackets.
+*
+* @param na : na
+* @return na : na
+* @exception na : na
+* @note na : na
+************************* */
     int i = 0;
     
     std::cout << "[";
@@ -42,13 +80,34 @@ void MyArray::printArray() {
 }
 
 void MyArray::setArray(int value) {
+/* *************************
+* This function sets all elements in the array to the
+* same specified integer value.
+*
+* @param (value) : integer value to assign to each element
+* in the array
+* @return na : na
+* @exception na : na
+* @note na : na 
+************************* */
     int i = 0;
     
     for (i = 0; i < size; i++) {
         array[i] = value;
     }
 }
+
 bool MyArray::setRandom(int firstValue, int secondValue) {
+/* *************************
+* This function fills the array with random integers within
+* a specified range defined by two values.
+*
+* @param (firstValue, secondValue) : two integers defining
+* the inclusive range for random number generation
+* @return (bool) : true if operation completes successfully
+* @exception na : na
+* @note na : na
+************************* */
     int i = 0;
     int low = 0; 
     int high = 0;
@@ -73,8 +132,18 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
         }
     }
     return success;
+    
 }
 int MyArray::getElement(int index) {
+/* *************************
+* This function retrieves the value of an element at a
+* specified index within the array.
+*
+* @param (index) : position of the element to retrieve
+* @return (int) : value stored at the specified index
+* @exception na : na
+* @note na : na
+************************* */
     int value = 0;
     
     if (index >= 0 && index < size) {
@@ -85,6 +154,17 @@ int MyArray::getElement(int index) {
 }
 
 bool MyArray::setElement(int value, int index) {
+/* *************************
+* This function assigns a specified value to an element
+* at a given index in the array.
+*
+* @param (value, index) : integer value to assign and the
+* index where the value should be stored
+* @return (bool) : true if the index is valid and the value
+* was assigned, otherwise false
+* @exception na : na
+* @note na : na
+************************* */
     bool success = false;
     
     if (index >= 0 && index < size){
@@ -96,6 +176,15 @@ bool MyArray::setElement(int value, int index) {
 }
 
 int MyArray::sum() {
+/* *************************
+* This function calculates the sum of all elements in
+* the array.
+*
+* @param na : na
+* @return (int) : total sum of the array elements
+* @exception na : na
+* @note na : na
+************************* */
     int total = 0;
     int i = 0;
     
@@ -107,6 +196,15 @@ int MyArray::sum() {
 }
 
 int MyArray::mean() {
+/* *************************
+* This function calculates the average value of the
+* elements in the array.
+*
+* @param na : na
+* @return (int) : mean value of the array elements
+* @exception na : na
+* @note na : na
+************************* */
     int average = 0;
     int total = 0;
     
@@ -117,6 +215,17 @@ int MyArray::mean() {
 }
 
 bool MyArray::reverseArray() {
+/* *************************
+* This function reverses the order of elements in the
+* array by swapping elements from the beginning and
+* end toward the center.
+*
+* @param na : na
+* @return (bool) : true when the operation completes
+* successfully
+* @exception na : na
+* @note na : na
+************************* */
     int left = 0;
     int right = size - 1;
     int temp = 0;
