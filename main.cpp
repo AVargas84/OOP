@@ -27,21 +27,11 @@ int main() {
         std::cout << "Caught exception: Invalid array size " << e << std::endl;
     }
 
-
-    if (okay) { /* this is a clumsy way to handle this, but it works for demonstration
-                 * and keep the focus on the MyArray class functionality with only one
-                 * return point in main.
-                 * also note, we use literals here for demonstration purposes ONLY.
-                 * normally we would use named constants or variables. */
-        
-
+    if (okay) {   
         std::cout << "Array of size " << arr->getSize() << " created." << std::endl;
         arr->printArray();
         std::cout << std::endl;
-
-
-    
-      
+        
         arr->setArray(50);
         std::cout << "Array after setting all elements to 50:" << std::endl;
         arr->printArray();
@@ -57,6 +47,12 @@ int main() {
         std::cout << "Array after setting random values from 3 to 3:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
+        
+        //attempt to set to random numbers 10 to 1
+        arr->setRandom(10, 1);
+        std::cout << "Array after setting random values from 10 to 1:" << std::endl;
+        arr->printArray();
+        std::cout << std::endl;
 
         //attempt to set to random numbers 1 to 100
         arr->setRandom(1, 100);
@@ -64,11 +60,10 @@ int main() {
         arr->printArray();
         std::cout << std::endl;
   
-
         int firstElement = arr->getElement(0);
         std::cout << "First element: " << firstElement << std::endl;
 
-        // fet the last element
+        // get the last element
         int lastElement = arr->getElement(arr->getSize() - 1);
         std::cout << "Last element: " << lastElement << std::endl;
 
@@ -78,7 +73,6 @@ int main() {
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
    
-
         arr->setElement(999, 0);
         std::cout << "Array after setting first element to 999:" << std::endl;
         arr->printArray();
@@ -96,7 +90,6 @@ int main() {
         arr->printArray();
         std::cout << std::endl;
     
-
         int total = arr->sum();
         std::cout << "Sum of array elements: " << total << std::endl;
         // the mean of the array
