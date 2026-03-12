@@ -201,17 +201,11 @@ int MyArray::mean() {
 * elements in the array.
 *
 * @param na : na
-* @return (int) : mean value of the array elements
+* @return (int) : average value of the array elements
 * @exception na : na
 * @note na : na
 ************************* */
-    int average = 0;
-    int total = 0;
-    
-    total = sum();
-    average = total/size;
-    
-    return average;
+  return sum()/size; 
 }
 
 bool MyArray::reverseArray() {
