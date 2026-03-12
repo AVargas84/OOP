@@ -9,23 +9,57 @@
 
 class MyArray {
 private:
-    int* array;
+/* ************************
+* Attributes
+*************************** */
+
+    int* array; 
     int size;
 
 public:
+
+/* ************************
+* Constructors/Destructor
+*************************** */
+
     MyArray(int);
     ~MyArray();
+    
+/* *****************
+* Getters/Accessors
+******************** */
+
     int getSize();
-    void printArray();
+    int getElement(int);
+    
+/* *****************
+* Setters/Mutators
+******************** */
+
     void setArray(int);
     bool setRandom(int, int);
-    int getElement(int);
     bool setElement(int, int);
+    
+/* ********************
+* Calculation Methods
+*********************** */
+
     int sum();
     int mean();
+    
+/* ****************
+* Printing method
+******************* */   
+
+    void printArray();
+    
+/* ******************
+* Utility Method
+********************* */ 
+
     bool reverseArray();
     
-  
 };
+
 #endif /* MYARRAY_H */
 
