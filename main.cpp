@@ -11,6 +11,16 @@
 #include "main.h"
 
 int main() {
+/* *************************
+* This function test the MyArray class by creating array objects,
+* preforming operations on the array, and displaying the results to 
+* verify correct functionality.
+*
+* @param na : na
+* @return (int) : 0 on success, or non zero error code
+* @exception na : na
+* @note na : na
+************************* */
     // seed the random number generator
     srand(static_cast<unsigned int>(time(nullptr)));
 
