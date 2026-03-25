@@ -142,13 +142,30 @@ int MyArray::getElement(int index) {
 * @exception na : na
 * @note na : na
 ************************* */
-    int value = 0;
-    
+   int value = 0;
+   
+   if (index < 0 || index >= size) {
+      throw index;
+  } else {
+      value = array[index];
+  }
+  
+  return value;
+  
+}
+
+bool MyArray::getElement(int* iptr, int index) {
+    bool success = false;
+
     if (index >= 0 && index < size) {
-        value = array[index];
+        *iptr = array[index];
+        success = true;
+    } else {
+        *iptr = 0;
+        success = false;
     }
-    
-    return value;
+
+    return success;
 }
 
 bool MyArray::setElement(int value, int index) {
@@ -233,3 +250,41 @@ bool MyArray::reverseArray() {
     
     return success;
 }
+
+bool MyArray::resizeArray(int newSize) {
+    bool resized = false;
+    int* newArray = nullptr;
+    int elementsToCopy = 0;
+    int i = 0;
+    
+    if (newSize < 1) {
+        resized = false;
+    } else if (newSize == size) {
+        resized = false;
+    } else {
+        newArray = new int[newSize];
+        
+        if (newSize < size) {
+            elementsToCopy = newSize;
+        } else {
+            elementsToCopy = size;
+        }
+        
+        for (i = 0; i < elementsToCopy; i++) {
+            newArray[i] = array[i];
+        }
+        
+        for (i = elementsToCopy; i < newSize; i++) {
+            newArray[i] = 0;
+        }
+        
+        delete[] array;
+        array = newArray;
+        size = newSize;
+        resized = true;
+    }
+    
+    return resized;
+}
+  
+    
