@@ -1,12 +1,10 @@
 /* *****************************************************
 * Name: Adrian Vargas
 * Assignment: OOP
-* Purpose: The purpose of oop.cpp implements functions used
+* Purpose: The purpose of myarray.cpp implements functions used
 * by main.cpp
 ******************************************************* */
 #include "myarray.h"
-#include <iostream>
-#include <cstdlib>
 
 MyArray::MyArray(int s) {
 /* *************************
