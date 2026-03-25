@@ -41,12 +41,13 @@ public:
   void setArray(int);
   bool setElement(int, int);
   bool setRandom(int, int);
+  bool resizeArray(int);
     
 /* ********************
 * Methods
 *********************** */
 
-  bool reverseArray(int);
+  bool reverseArray();
   int sum();
   int mean();
     
