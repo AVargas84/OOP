@@ -89,7 +89,7 @@ int main() {
         arr->printArray();
         std::cout << std::endl;
 
-        //set a random element, not first and not last, to 777
+        //set element at index 8 to 777
         arr->setElement(777, randomIndex);
         std::cout << "Array after setting element at index " << randomIndex << " to 777:" << std::endl;
         arr->printArray();
@@ -115,7 +115,7 @@ int main() {
         int badIndex = static_cast<int>(size * 1.5);
         int i = 0;
         
-        std::cout << "printing the array element by element using int boolElement (int);"
+        std::cout << "printing the array element by element using int getElement(int);"
         << std::endl;
         std::cout << "(going one too far to test out of range)" << std::endl;
         
@@ -142,7 +142,7 @@ int main() {
         
         std::cout << "printing the array element by element using bool getElement(int*, int);"
         << std::endl;
-        std::cout << "(going one too far to test out range);" << std::endl;
+        std::cout << "(going one too far to test out of range)" << std::endl;
         
         for (i = 0; i <= size; i++) {
             if (arr->getElement(&element, i)) {
@@ -156,7 +156,7 @@ int main() {
         std::cout << "attempting to get element [size * 1.5] using: bool getElement(int*, int);"
         <<std::endl;
         
-        if (arr-> getElement(&element, badIndex)) {
+        if (arr->getElement(&element, badIndex)) {
             std::cout << element << std::endl;
         } else { 
             std::cout << "Index " << badIndex << " is out of range." << std::endl;
@@ -168,7 +168,7 @@ int main() {
         
         std::cout << "resizing array to the same size" << std::endl;
         if (arr->resizeArray(size)) {
-            std::cout << "Array resize to." << arr->getSize() << "." << std::endl;
+            std::cout << "Array resize to " << arr->getSize() << "." << std::endl;
             std::cout << std::endl;
         } else { 
             std::cout << "Array failed to resize." << std::endl;
@@ -195,7 +195,7 @@ int main() {
             arr->printArray();
             std::cout << std::endl;
         } else {
-            std::cout << "Array failed resized." << std::endl;
+            std::cout << "Array failed to resized." << std::endl;
             std::cout << std::endl;
         }
         
@@ -209,6 +209,9 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
             std::cout << std::endl;
         }
+        
+        delete arr;
+        arr = nullptr;
         
   return 0;     
   
