@@ -199,6 +199,17 @@ int main() {
             std::cout << std::endl;
         }
         
+        std::cout << "resizing array to 0 size:" << std::endl;
+        
+        if (arr->resizeArray(0)) {
+            std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
+            arr->printArray();
+            std::cout << std::endl;
+        } else {
+            std::cout << "Array failed to resize." << std::endl;
+            std::cout << std::endl;
+        }
+        
   return 0;     
   
 }
