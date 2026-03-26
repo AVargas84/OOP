@@ -175,15 +175,29 @@ int main() {
             std::cout << std::endl;
         }
         
-        std::cout << "resizing array to 1/2 the size: 5" << std::endl;
+        std::cout << "resizing array to 1/2 the size: " << halfSize << std::endl;
         
         if (arr->resizeArray(halfSize)) {
-            std::cout << "Array resized to " << arr-getSize() << "." << std::endl;
+            std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
             arr->printArray();
+            std::cout << std::endl;
         } else {
             std::cout << "Array failed to resize." << std::endl;
+            std::cout << std::endl;
         }
         
+        tripleSize = arr->getSize() * 3;
+        
+        std::cout << "resizing array to 3x the size: " << tripleSize << std::endl;
+        
+        if (arr->resizeArray(tripleSize)) {
+            std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
+            arr->printArray();
+            std::cout << std::endl;
+        } else {
+            std::cout << "Array failed resized." << std::endl;
+            std::cout << std::endl;
+        }
         
   return 0;     
   
