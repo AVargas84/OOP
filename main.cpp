@@ -101,11 +101,6 @@ int main() {
         int mean_value = arr->mean();
         std::cout << "Mean of array elements: " << mean_value << std::endl;
         std::cout << std::endl;
-       
-        arr->reverseArray();
-        std::cout << "Array after reversing:" << std::endl;
-        arr->printArray();
-        std::cout << std::endl;
         
         std::cout << "Testing new and/or modified code..." << std::endl;
         std::cout << std::endl;
@@ -209,6 +204,11 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
             std::cout << std::endl;
         }
+        
+        arr->reverseArray();
+        std::cout << "Array after reversing:" << std::endl;
+        arr->printArray();
+        std::cout << std::endl;
         
         delete arr;
         arr = nullptr;
