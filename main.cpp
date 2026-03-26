@@ -154,7 +154,7 @@ int main() {
         }
         
         std::cout << "attempting to get element [size * 1.5] using: bool getElement(int*, int);"
-        std::endl;
+        <<std::endl;
         
         if (arr-> getElement(&element, badIndex)) {
             std::cout << element << std::endl;
@@ -162,6 +162,17 @@ int main() {
             std::cout << "Index " << badIndex << " is out of range." << std::endl;
         }
         
+        int halfSize = size / 2;
+        int tripleSize = 0;
+        
+        std::cout << "resizing array to the same size" << std::endl;
+        if (arr->resizeArray(size)) {
+            std::cout << "Array resize to." << arr->getSize() << "." << std::endl;
+            std::cout << std::endl;
+        } else { 
+            std::cout << "Array failed to resize." << std::endl;
+            std::cout << std::endl;
+        }
         
         
   return 0;     
