@@ -6,6 +6,8 @@
 
 #ifndef MYARRAY_H
 #define MYARRAY_H
+#include <iostream>
+#include <cstdlib>
 
 class MyArray {
 
