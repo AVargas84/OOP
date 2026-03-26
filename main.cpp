@@ -149,8 +149,19 @@ int main() {
                 std::cout << element << std::endl;
             } else {
                 std::cout << "Index " << i << " is out of range." << std::endl;
+                std::cout << std::endl;
             }
         }
+        
+        std::cout << "attempting to get element [size * 1.5] using: bool getElement(int*, int);"
+        std::endl;
+        
+        if (arr-> getElement(&element, badIndex)) {
+            std::cout << element << std::endl;
+        } else { 
+            std::cout << "Index " << badIndex << " is out of range." << std::endl;
+        }
+        
         
         
   return 0;     
