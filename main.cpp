@@ -108,13 +108,14 @@ int main() {
         std::cout << std::endl;
         
         std::cout << "Testing new and/or modified code..." << std::endl;
+        std::cout << std::endl;
         
         int size = arr->getSize();
         int element = 0;
         int badIndex = static_cast<int>(size * 1.5);
         int i = 0;
         
-        std::cout << "printing the array element by element using int boolElement(int*, int);"
+        std::cout << "printing the array element by element using int boolElement (int);"
         << std::endl;
         std::cout << "(going one too far to test out of range)" << std::endl;
         
@@ -126,6 +127,17 @@ int main() {
                 std::cout << "Index " << e << " is out of range." << std::endl;
             }
         }
+        
+        std::cout << "attempting to get element [size * 1.5] using: int getElement(int);
+        << std::endl;
+        
+        try {
+            element = arr->getElement(badIndex);
+            std::cout << "Element at index " << badIndex << ": " << element << std::endl;
+        } catch (int e) {
+            std::cout << "Index " << e << " is out of range." << std::endl;
+        }
+        
         
   return 0;     
   
