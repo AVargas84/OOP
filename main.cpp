@@ -24,26 +24,15 @@ int main() {
     // seed the random number generator
     srand(static_cast<unsigned int>(time(nullptr)));
 
-    bool okay = false; // used to track if array creation was successful
-
     MyArray *arr = nullptr; // create outside try/catch scope
   
     try {
         arr = new MyArray(-1); // This should throw an exception
-        okay = true;
     } catch (int e) {
         std::cout << "Caught exception: Invalid array size. Error code: " << e << std::endl;
     }
-
-    //create an instance of MyArray with good value
-    try {
-        arr = new MyArray(10); // This should throw an exception
-        okay = true;
-    } catch (int e) {
-        std::cout << "Caught exception: Invalid array size. Error code: " << e << std::endl;
-    }
-
-    if (okay) {   
+ 
+        arr = new MyArray(10);
         std::cout << "Array of size " << arr->getSize() << " created." << std::endl;
         arr->printArray();
         std::cout << std::endl;
