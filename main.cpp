@@ -125,10 +125,11 @@ int main() {
                 std::cout << "Element at index " << i << ": " << element << std::endl;
             } catch (int e) {
                 std::cout << "Index " << e << " is out of range." << std::endl;
+                std::cout << std::endl;
             }
         }
         
-        std::cout << "attempting to get element [size * 1.5] using: int getElement(int);
+        std::cout << "attempting to get element [size * 1.5] using: int getElement(int);"
         << std::endl;
         
         try {
@@ -136,6 +137,19 @@ int main() {
             std::cout << "Element at index " << badIndex << ": " << element << std::endl;
         } catch (int e) {
             std::cout << "Index " << e << " is out of range." << std::endl;
+            std::cout << std::endl;
+        }
+        
+        std::cout << "printing the array element by element using bool getElement(int*, int);"
+        << std::endl;
+        std::cout << "(going one too far to test out range);" << std::endl;
+        
+        for (i = 0; i <= size; i++) {
+            if (arr->getElement(&element, i)) {
+                std::cout << element << std::endl;
+            } else {
+                std::cout << "Index " << i << " is out of range." << std::endl;
+            }
         }
         
         
