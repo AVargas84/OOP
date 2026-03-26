@@ -29,10 +29,10 @@ int main() {
     MyArray *arr = nullptr; // create outside try/catch scope
   
     try {
-        arr = new MyArray(0); // This should throw an exception
+        arr = new MyArray(-1); // This should throw an exception
         okay = true;
     } catch (int e) {
-        std::cout << "Caught exception: Invalid array size " << e << std::endl;
+        std::cout << "Caught exception: Invalid array size. Error code: " << e << std::endl;
     }
 
     //create an instance of MyArray with good value
@@ -40,7 +40,7 @@ int main() {
         arr = new MyArray(10); // This should throw an exception
         okay = true;
     } catch (int e) {
-        std::cout << "Caught exception: Invalid array size " << e << std::endl;
+        std::cout << "Caught exception: Invalid array size. Error code: " << e << std::endl;
     }
 
     if (okay) {   
