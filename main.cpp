@@ -73,7 +73,7 @@ int main() {
         std::cout << "Last element: " << lastElement << std::endl;
 
         // get element 8
-        int randomIndex = 8 // ensures index is 8
+        int randomIndex = 8; // ensures index is 8
         int randomElement = arr->getElement(randomIndex);
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
@@ -106,6 +106,8 @@ int main() {
         std::cout << "Array after reversing:" << std::endl;
         arr->printArray();
         std::cout << std::endl;
+        
+        std::cout << "Testing new and/or modified code..." << std::endl;
   return 0;     
   
 }
