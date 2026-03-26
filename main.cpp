@@ -160,6 +160,7 @@ int main() {
             std::cout << element << std::endl;
         } else { 
             std::cout << "Index " << badIndex << " is out of range." << std::endl;
+            std::cout << std::endl;
         }
         
         int halfSize = size / 2;
@@ -172,6 +173,15 @@ int main() {
         } else { 
             std::cout << "Array failed to resize." << std::endl;
             std::cout << std::endl;
+        }
+        
+        std::cout << "resizing array to 1/2 the size: 5" << std::endl;
+        
+        if (arr->resizeArray(halfSize)) {
+            std::cout << "Array resized to " << arr-getSize() << "." << std::endl;
+            arr->printArray();
+        } else {
+            std::cout << "Array failed to resize." << std::endl;
         }
         
         
