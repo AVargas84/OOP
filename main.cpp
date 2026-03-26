@@ -72,8 +72,8 @@ int main() {
         int lastElement = arr->getElement(arr->getSize() - 1);
         std::cout << "Last element: " << lastElement << std::endl;
 
-        // get a random element, not first and not last
-        int randomIndex = rand() % (arr->getSize() - 2) + 1; // ensures index is between 1 and size-2
+        // get element 8
+        int randomIndex = 8 // ensures index is 8
         int randomElement = arr->getElement(randomIndex);
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
