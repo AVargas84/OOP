@@ -1,19 +1,21 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP
+* Assignment: Classes and Objects
 * Purpose: This program demonstrates object oriented programming concepts in C++ by 
-* implementing a custom MyArray class. The programm dynamically creates an
+* implementing a custom MyArray class. The program dynamically creates an
 * integer array using a constructor, performs operations on the array including
 * setting values, generating random numbers, retrieving and modifying elements,
-* calculating the sum and mean, reversing the array, and displaying the results.
+* calculating the sum and mean, reversing the array, using overloaded
+* getElement methods with exception handling and pointer parameters, resizing
+* the array, and displaying the results.
 ******************************************************* */
 
 #include "main.h"
 
 int main() {
 /* *************************
-* This function test the MyArray class by creating array objects,
-* preforming operations on the array, and displaying the results to 
+* This function tests the MyArray class by creating array objects,
+* performing operations on the array, and displaying the results to 
 * verify correct functionality.
 *
 * @param na : na
@@ -174,7 +176,6 @@ int main() {
         std::cout << "resizing array to the same size" << std::endl;
         if (arr->resizeArray(size)) {
             std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
-            std::cout << std::endl;
         } else { 
             std::cout << "Array failed to resize." << std::endl;
         }
@@ -186,7 +187,6 @@ int main() {
         if (arr->resizeArray(halfSize)) {
             std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
             arr->printArray();
-            std::cout << std::endl;
         } else {
             std::cout << "Array failed to resize." << std::endl;
         }
