@@ -1,7 +1,8 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP
-* Purpose: main.h includes standard libraries required by main.cpp
+* Assignment: Classes and Objects
+* Purpose: This file includes the standard libraries and header functions
+* required by main.cpp
 ******************************************************* */
 
 #ifndef MAIN_H
@@ -13,4 +14,4 @@
 #include <ctime>
 #include "myarray.h"
 
-#endif //MAIN_H
+#endif // MAIN_H
