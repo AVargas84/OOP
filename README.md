@@ -8,7 +8,8 @@ implementing a custom array class.
 The program instantiates a MyArray object, which dynamically allocates memory
 for an integer array and provides member function to manipulate and analyze the array.
 The class is tested by populating the array, accessing and updating elements, performing
-calculations, reversing the array, and displaying the results.
+calculations, reversing the array, retrieving elements using overloaded methods, 
+resizing the array, and displaying the results.
 
 ### ✅ Features
 
@@ -19,8 +20,11 @@ calculations, reversing the array, and displaying the results.
 - Array initialization and modification
 - Random number generation with specified range
 - Accessing and updating individual elements
+- Overloaded `getElement` methods
+- Pointer based element retrieval
 - Sum and mean
 - Array reversal using element swapping
+- Dynamic array resizing
 - Output formatting using a dedicated print function
 
 ## 🧰 Requirements
@@ -31,7 +35,7 @@ calculations, reversing the array, and displaying the results.
 Verify installation:
 
 ```bash
-g++ --version
+g++ -I ./ *.cpp
 ```
 
 ## ✅ Compilation Instructions (Required)
@@ -39,7 +43,7 @@ g++ --version
 To deploy this project run:
 
 ```bash
-g++ -I ./ *.cpp 
+g++ --version
 ```
 
 ### ▶️ Execution
@@ -53,8 +57,11 @@ Run the program with:
 - The size of the created array
 - The array contents after each operation
 - Individual element values retrieved from the array
+- Exception handling for invalid index access
+- Pointer based element retrieval results
 - The calculated sum and mean
 - The array contents after being reversed
+- The array contents after resizing operations
 
 ### ❗ Executable not found
 
