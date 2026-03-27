@@ -32,6 +32,7 @@ int main() {
         std::cout << "Caught exception: Invalid array size. Error code: " << e << std::endl;
     }
  
+        // create valid array
         arr = new MyArray(10);
         std::cout << "Array of size " << arr->getSize() << " created." << std::endl;
         arr->printArray();
@@ -102,6 +103,12 @@ int main() {
         std::cout << "Mean of array elements: " << mean_value << std::endl;
         std::cout << std::endl;
         
+        arr->reverseArray();
+        std::cout << "Array after reversing:" << std::endl;
+        arr->printArray();
+        std::cout << std::endl;
+        
+        
         std::cout << "Testing new and/or modified code..." << std::endl;
         std::cout << std::endl;
         
@@ -120,9 +127,10 @@ int main() {
                 std::cout << "Element at index " << i << ": " << element << std::endl;
             } catch (int e) {
                 std::cout << "Index " << e << " is out of range." << std::endl;
-                std::cout << std::endl;
             }
         }
+        
+        std::cout << std::endl;
         
         std::cout << "attempting to get element [size * 1.5] using: int getElement(int);"
         << std::endl;
@@ -132,8 +140,9 @@ int main() {
             std::cout << "Element at index " << badIndex << ": " << element << std::endl;
         } catch (int e) {
             std::cout << "Index " << e << " is out of range." << std::endl;
-            std::cout << std::endl;
         }
+        
+        std::cout << std::endl;
         
         std::cout << "printing the array element by element using bool getElement(int*, int);"
         << std::endl;
@@ -144,9 +153,10 @@ int main() {
                 std::cout << element << std::endl;
             } else {
                 std::cout << "Index " << i << " is out of range." << std::endl;
-                std::cout << std::endl;
             }
         }
+        
+        std::cout << std::endl;
         
         std::cout << "attempting to get element [size * 1.5] using: bool getElement(int*, int);"
         <<std::endl;
@@ -155,20 +165,21 @@ int main() {
             std::cout << element << std::endl;
         } else { 
             std::cout << "Index " << badIndex << " is out of range." << std::endl;
-            std::cout << std::endl;
         }
+        std::cout << std::endl;
         
         int halfSize = size / 2;
         int tripleSize = 0;
         
         std::cout << "resizing array to the same size" << std::endl;
         if (arr->resizeArray(size)) {
-            std::cout << "Array resize to " << arr->getSize() << "." << std::endl;
+            std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
             std::cout << std::endl;
         } else { 
             std::cout << "Array failed to resize." << std::endl;
-            std::cout << std::endl;
         }
+        
+        std::cout << std::endl;
         
         std::cout << "resizing array to 1/2 the size: " << halfSize << std::endl;
         
@@ -178,9 +189,10 @@ int main() {
             std::cout << std::endl;
         } else {
             std::cout << "Array failed to resize." << std::endl;
-            std::cout << std::endl;
         }
         
+        std::cout << std::endl;
+         
         tripleSize = arr->getSize() * 3;
         
         std::cout << "resizing array to 3x the size: " << tripleSize << std::endl;
@@ -188,27 +200,20 @@ int main() {
         if (arr->resizeArray(tripleSize)) {
             std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
             arr->printArray();
-            std::cout << std::endl;
         } else {
-            std::cout << "Array failed to resized." << std::endl;
-            std::cout << std::endl;
+            std::cout << "Array failed to resize." << std::endl;
         }
+        
+        std::cout << std::endl;
         
         std::cout << "resizing array to 0 size:" << std::endl;
         
         if (arr->resizeArray(0)) {
             std::cout << "Array resized to " << arr->getSize() << "." << std::endl;
             arr->printArray();
-            std::cout << std::endl;
         } else {
             std::cout << "Array failed to resize." << std::endl;
-            std::cout << std::endl;
         }
-        
-        arr->reverseArray();
-        std::cout << "Array after reversing:" << std::endl;
-        arr->printArray();
-        std::cout << std::endl;
         
         delete arr;
         arr = nullptr;

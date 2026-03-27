@@ -154,7 +154,18 @@ int MyArray::getElement(int index) {
   
 }
 
-bool MyArray::getElement(int* iptr, int index) {
+bool MyArray::getElement(int *iptr, int index) {
+/* *************************
+* This function retrieves the value of an element at a
+* specified index and stores it in the provided pointer.
+*
+* @param (iptr, index) : pointer to store the element value,
+* and the index of the element to retrieve
+* @return (bool) : true if index is valid and value is stored,
+* otherwise false.
+* @exception na : na
+* @note na : na
+************************* */
     bool success = false;
 
     if (index >= 0 && index < size) {
@@ -185,6 +196,8 @@ bool MyArray::setElement(int value, int index) {
     if (index >= 0 && index < size){
         array[index] = value;
         success = true;
+    } else {
+        success = false;
     }
     
     return success;
@@ -252,6 +265,17 @@ bool MyArray::reverseArray() {
 }
 
 bool MyArray::resizeArray(int newSize) {
+/* *************************
+* This function resizes the array to a new specified size.
+* It allocates new dynamic memory, copies existing elements,
+* and initializes any new elements to zero.
+*
+* @param (newSize) : the new size of the array
+* @return (bool) : true if resize is successful, false if
+* new size is invalid or equal to current size
+* @exception na : na
+* @note na : na
+************************* */
     bool resized = false;
     int* newArray = nullptr;
     int elementsToCopy = 0;
