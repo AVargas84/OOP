@@ -1,7 +1,7 @@
 /* *****************************************************
 * Name: Adrian Vargas
 * Assignment: OOP
-* Purpose: The purpose of myarray.cpp implements functions used
+* Purpose: The file implements the MyArray class functions used
 * by main.cpp
 ******************************************************* */
 #include "myarray.h"
@@ -139,8 +139,8 @@ int MyArray::getElement(int index) {
 *
 * @param (index) : position of the element to retrieve
 * @return (int) : value stored at the specified index
-* @exception na : na
-* @note na : na
+* @exception (int) : throws the index if it is out of range
+* @note Uses exception handling to avoid ambiguous return values
 ************************* */
    int value = 0;
    
@@ -164,7 +164,7 @@ bool MyArray::getElement(int *iptr, int index) {
 * @return (bool) : true if index is valid and value is stored,
 * otherwise false.
 * @exception na : na
-* @note na : na
+* @note Demonstrates pointer parameter usage and function overloading 
 ************************* */
     bool success = false;
 
@@ -274,7 +274,7 @@ bool MyArray::resizeArray(int newSize) {
 * @return (bool) : true if resize is successful, false if
 * new size is invalid or equal to current size
 * @exception na : na
-* @note na : na
+* @note Releases old memory to prevent memory leaks
 ************************* */
     bool resized = false;
     int* newArray = nullptr;
