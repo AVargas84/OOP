@@ -25,8 +25,7 @@ MyArray::MyArray(int s) {
     size = s;
     array = new int[size];
     
-    int i = 0;
-    for (i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         array[i] = 0;
     }
 }
@@ -66,11 +65,10 @@ void MyArray::printArray() {
 * @exception na : na
 * @note na : na
 ************************* */
-    int i = 0;
     
     std::cout << "[";
     
-    for (i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         std::cout << array[i] << " ";
     }
     
@@ -88,9 +86,8 @@ void MyArray::setArray(int value) {
 * @exception na : na
 * @note na : na 
 ************************* */
-    int i = 0;
     
-    for (i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         array[i] = value;
     }
 }
@@ -106,7 +103,6 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
 * @exception na : na
 * @note na : na
 ************************* */
-    int i = 0;
     int low = 0; 
     int high = 0;
     int range = 0;
@@ -125,7 +121,7 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
         
         range = high - low + 1;
         
-        for (i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) {
             array[i] = rand() % range + low;
         }
     }
@@ -142,15 +138,12 @@ int MyArray::getElement(int index) {
 * @exception (int) : throws the index if it is out of range
 * @note Uses exception handling to avoid ambiguous return values
 ************************* */
-   int value = 0;
    
    if (index < 0 || index >= size) {
       throw index;
-  } else {
-      value = array[index];
-  }
-  
-  return value;
+  } 
+
+  return array[index];
   
 }
 
@@ -167,13 +160,11 @@ bool MyArray::getElement(int *iptr, int index) {
 * @note Demonstrates pointer parameter usage and function overloading 
 ************************* */
     bool success = false;
+    *iptr = 0;
 
     if (index >= 0 && index < size) {
         *iptr = array[index];
         success = true;
-    } else {
-        *iptr = 0;
-        success = false;
     }
 
     return success;
@@ -193,11 +184,9 @@ bool MyArray::setElement(int value, int index) {
 ************************* */
     bool success = false;
     
-    if (index >= 0 && index < size){
+    if (index >= 0 && index < size) {
         array[index] = value;
         success = true;
-    } else {
-        success = false;
     }
     
     return success;
@@ -214,9 +203,8 @@ int MyArray::sum() {
 * @note na : na
 ************************* */
     int total = 0;
-    int i = 0;
     
-    for (i = 0; i < size; i++){
+    for (int i = 0; i < size; i++){
         total = total + array[i];
     }
     
@@ -279,13 +267,8 @@ bool MyArray::resizeArray(int newSize) {
     bool resized = false;
     int* newArray = nullptr;
     int elementsToCopy = 0;
-    int i = 0;
     
-    if (newSize < 1) {
-        resized = false;
-    } else if (newSize == size) {
-        resized = false;
-    } else {
+    if (newSize >= 1 && newSize != size) {
         newArray = new int[newSize];
         
         if (newSize < size) {
@@ -294,11 +277,11 @@ bool MyArray::resizeArray(int newSize) {
             elementsToCopy = size;
         }
         
-        for (i = 0; i < elementsToCopy; i++) {
+        for (int i = 0; i < elementsToCopy; i++) {
             newArray[i] = array[i];
         }
         
-        for (i = elementsToCopy; i < newSize; i++) {
+        for (int i = elementsToCopy; i < newSize; i++) {
             newArray[i] = 0;
         }
         
