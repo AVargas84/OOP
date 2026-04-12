@@ -317,6 +317,23 @@ int main() {
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
     
+    std::cout << "Test 6: sort() on unsorted array" << std::endl;
+    arr->resizeArray(5);
+    arr->setElement(0, 4);
+    arr->setElement(1, 2);
+    arr->setElement(2, 5);
+    arr->setElement(3, 1);
+    arr->setElement(4, 3);
+    std::cout << "Before sort:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->sort();
+    std::cout << "After sort:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
+
+    
     
         delete arr;
         arr = nullptr;
