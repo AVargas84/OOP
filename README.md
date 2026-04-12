@@ -1,15 +1,8 @@
-# 📦😺 Classes and Objects
+# 📦😺 OOP and Sorting
 
 ## 📝 Purpose
 
-This program demonstrates object oriented programming concepts in C++ by 
-implementing a custom array class.
-
-The program instantiates a MyArray object, which dynamically allocates memory
-for an integer array and provides member function to manipulate and analyze the array.
-The class is tested by populating the array, accessing and updating elements, performing
-calculations, reversing the array, retrieving elements using overloaded methods, 
-resizing the array, and displaying the results.
+This project implements a custom dynamic array class in C++ called `MyArray`. The program demonstrates object-oriented programming concepts including encapsulation, dynamic memory management, and method design. The class supports array manipulation, sorting, and tracking whether the array is sorted.
 
 ### ✅ Features
 
@@ -26,6 +19,48 @@ resizing the array, and displaying the results.
 - Array reversal using element swapping
 - Dynamic array resizing
 - Output formatting using a dedicated print function
+
+## 🔄 Sorting and Sorted Tracking
+
+- `sort()` – sorts the array using an optimized bubble sort algorithm with early stopping
+- `swap(int*, int*)` – helper function used during sorting
+- `bool sorted` – tracks whether the array is in ascending order
+- `getSorted()` – returns the sorted status of the array
+
+The sorted flag is automatically updated after:
+- `setArray()`
+- `setElement()`
+- `setRandom()`
+- `resizeArray()`
+- `reverseArray()`
+- `sort()`
+ 
+---
+
+## 🧪 Testing 
+
+Additional testing was implemented to verify sorted-state behavior:
+
+### setElement() Transition Cases
+- Sorted -> Unsorted
+- Unsorted -> Sorted
+- Sorted -> Sorted
+- Unsorted -> Unsorted
+
+### sort()
+- Sorting an unsorted array
+- Calling sort on an already sorted array
+
+### resizeArray()
+- Shrinking sorted arrays
+- Shrinking unsorted arrays (becoming sorted or not)
+- Growing arrays and verifying sorted status
+
+Each test displays:
+- Array contents
+- Sorted flag status
+
+---
 
 ## 🧰 Requirements
 
@@ -62,6 +97,8 @@ Run the program with:
 - The calculated sum and mean
 - The array contents after being reversed
 - The array contents after resizing operations
+- Sorted flag status after operations
+- Results of sorting operations
 
 ### ❗ Executable not found
 
