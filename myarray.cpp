@@ -184,6 +184,18 @@ bool MyArray::getElement(int *iptr, int index) {
     return success;
 }
 
+bool MyArray::getSorted() {
+/* *************************
+* This function returns the current sorted status of the array.
+*
+* @param na : na
+* @return (bool) : true if the array is sorted in ascending
+* order, otherwise false
+* @exception na : na
+* @note na : na
+************************* */
+    return sorted;
+}
 bool MyArray::setElement(int index, int value) {
 /* *************************
 * This function assigns a specified value to an element
