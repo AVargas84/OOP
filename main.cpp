@@ -386,6 +386,20 @@ int main() {
     arr->printArray();
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
+    
+    std::cout << "Test 11: resizeArray() grow sorted array" << std::endl;
+    arr->resizeArray(3);
+    arr->setElement(0, 1);
+    arr->setElement(1, 2);
+    arr->setElement(2, 3);
+    std::cout << "Before resize:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->resizeArray(5);
+    std::cout << "After resize to 5:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
 
     
     
