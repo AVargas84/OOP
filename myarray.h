@@ -8,9 +8,6 @@
 #define MYARRAY_H
 
 #include <iostream>
-#include <fstream>
-#include <string>
-#include <cctype>
 
 class MyArray {
 

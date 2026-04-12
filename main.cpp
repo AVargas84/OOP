@@ -238,185 +238,183 @@ int main() {
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
-    std::cout << "Test 1: sorted -> unsorted using setElement()" << std::endl;
-    arr->resizeArray(5);
-    arr->setElement(0, 1);
-    arr->setElement(1, 2);
-    arr->setElement(2, 3);
-    arr->setElement(3, 4);
-    arr->setElement(4, 5);
-    std::cout << "Before change:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->setElement(2, 0);
-    std::cout << "After changing index 2 to 0:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 2: unsorted -> sorted using setElement()" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 1);
-    arr->setElement(1, 5);
-    arr->setElement(2, 3);
-    std::cout << "Before change:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->setElement(1, 2);
-    std::cout << "After changing index 1 to 2:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 3: sorted -> sorted using setElement()" << std::endl;
-    arr->resizeArray(4);
-    arr->setElement(0, 1);
-    arr->setElement(1, 2);
-    arr->setElement(2, 3);
-    arr->setElement(3, 4);
-    std::cout << "Before change:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->setElement(2, 3);
-    std::cout << "After changing index 2 to 3:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 4: unsorted -> unsorted using setElement()" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 4);
-    arr->setElement(1, 1);
-    arr->setElement(2, 3);
-    std::cout << "Before change:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->setElement(2, 2);
-    std::cout << "After changing index 2 to 2:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    
-    std::cout << "Test 5: invalid setElement() index" << std::endl;
-    std::cout << "Before invalid call:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    if (arr->setElement(-1, 99)) {
-        std::cout << "setElement succeeded unexpectedly." << std::endl;
-    } else {
-        std::cout << "setElement failed for index -1 as expected." << std::endl;
-    }
-    if (arr->setElement(arr->getSize(), 99)) {
-        std::cout << "setElement succeeded unexpectedly." << std::endl;
-    } else {
-        std::cout << "setElement failed for out of range index as expected." << std::endl;
-    }
-    std::cout << "After invalid calls:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 6: sort() on unsorted array" << std::endl;
-    arr->resizeArray(5);
-    arr->setElement(0, 4);
-    arr->setElement(1, 2);
-    arr->setElement(2, 5);
-    arr->setElement(3, 1);
-    arr->setElement(4, 3);
-    std::cout << "Before sort:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->sort();
-    std::cout << "After sort:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
+        std::cout << "Test 1: sorted -> unsorted using setElement()" << std::endl;
+        arr->resizeArray(5);
+        arr->setElement(0, 1);
+        arr->setElement(1, 2);
+        arr->setElement(2, 3);
+        arr->setElement(3, 4);
+        arr->setElement(4, 5);
+        std::cout << "Before change:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->setElement(2, 0);
+        std::cout << "After changing index 2 to 0:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 2: unsorted -> sorted using setElement()" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 1);
+        arr->setElement(1, 5);
+        arr->setElement(2, 3);
+        std::cout << "Before change:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->setElement(1, 2);
+        std::cout << "After changing index 1 to 2:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 3: sorted -> sorted using setElement()" << std::endl;
+        arr->resizeArray(4);
+        arr->setElement(0, 1);
+        arr->setElement(1, 2);
+        arr->setElement(2, 3);
+        arr->setElement(3, 4);
+        std::cout << "Before change:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->setElement(2, 3);
+        std::cout << "After changing index 2 to 3:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 4: unsorted -> unsorted using setElement()" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 4);
+        arr->setElement(1, 1);
+        arr->setElement(2, 3);
+        std::cout << "Before change:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->setElement(2, 2);
+        std::cout << "After changing index 2 to 2:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        
+        std::cout << "Test 5: invalid setElement() index" << std::endl;
+        std::cout << "Before invalid call:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        if (arr->setElement(-1, 99)) {
+            std::cout << "setElement succeeded unexpectedly." << std::endl;
+        } else {
+            std::cout << "setElement failed for index -1 as expected." << std::endl;
+        }
+        if (arr->setElement(arr->getSize(), 99)) {
+            std::cout << "setElement succeeded unexpectedly." << std::endl;
+        } else {
+            std::cout << "setElement failed for out of range index as expected." << std::endl;
+        }
+        std::cout << "After invalid calls:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 6: sort() on unsorted array" << std::endl;
+        arr->resizeArray(5);
+        arr->setElement(0, 4);
+        arr->setElement(1, 2);
+        arr->setElement(2, 5);
+        arr->setElement(3, 1);
+        arr->setElement(4, 3);
+        std::cout << "Before sort:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->sort();
+        std::cout << "After sort:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
 
-    std::cout << "Test 7: sort() on already sorted array" << std::endl;
-    std::cout << "Before second sort:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->sort();
-    std::cout << "After second sort:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
+        std::cout << "Test 7: sort() on already sorted array" << std::endl;
+        std::cout << "Before second sort:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->sort();
+        std::cout << "After second sort:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
 
-    std::cout << "Test 8: resizeArray() shrink sorted -> sorted" << std::endl;
-    arr->resizeArray(5);
-    arr->setElement(0, 1);
-    arr->setElement(1, 2);
-    arr->setElement(2, 3);
-    arr->setElement(3, 4);
-    arr->setElement(4, 5);
-    std::cout << "Before resize:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->resizeArray(3);
-    std::cout << "After resize to 3:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 9: resizeArray() shrink unsorted -> sorted" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 1);
-    arr->setElement(1, 5);
-    arr->setElement(2, 3);
-    std::cout << "Before resize:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->resizeArray(2);
-    std::cout << "After resize to 2:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 10: resizeArray() shrink unsorted -> unsorted" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 4);
-    arr->setElement(1, 1);
-    arr->setElement(2, 3);
-    std::cout << "Before resize:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->resizeArray(2);
-    std::cout << "After resize to 2:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 11: resizeArray() grow sorted array" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 1);
-    arr->setElement(1, 2);
-    arr->setElement(2, 3);
-    std::cout << "Before resize:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->resizeArray(5);
-    std::cout << "After resize to 5:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
-    
-    std::cout << "Test 12: resizeArray() grow unsorted array" << std::endl;
-    arr->resizeArray(3);
-    arr->setElement(0, 4);
-    arr->setElement(1, 1);
-    arr->setElement(2, 3);
-    std::cout << "Before resize:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
-    arr->resizeArray(5);
-    std::cout << "After resize to 5:" << std::endl;
-    arr->printArray();
-    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
-    std::cout << std::endl;
+        std::cout << "Test 8: resizeArray() shrink sorted -> sorted" << std::endl;
+        arr->resizeArray(5);
+        arr->setElement(0, 1);
+        arr->setElement(1, 2);
+        arr->setElement(2, 3);
+        arr->setElement(3, 4);
+        arr->setElement(4, 5);
+        std::cout << "Before resize:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->resizeArray(3);
+        std::cout << "After resize to 3:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 9: resizeArray() shrink unsorted -> sorted" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 1);
+        arr->setElement(1, 5);
+        arr->setElement(2, 3);
+        std::cout << "Before resize:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->resizeArray(2);
+        std::cout << "After resize to 2:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 10: resizeArray() shrink unsorted -> unsorted" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 4);
+        arr->setElement(1, 1);
+        arr->setElement(2, 3);
+        std::cout << "Before resize:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->resizeArray(2);
+        std::cout << "After resize to 2:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 11: resizeArray() grow sorted array" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 1);
+        arr->setElement(1, 2);
+        arr->setElement(2, 3);
+        std::cout << "Before resize:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->resizeArray(5);
+        std::cout << "After resize to 5:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 12: resizeArray() grow unsorted array" << std::endl;
+        arr->resizeArray(3);
+        arr->setElement(0, 4);
+        arr->setElement(1, 1);
+        arr->setElement(2, 3);
+        std::cout << "Before resize:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+        arr->resizeArray(5);
+        std::cout << "After resize to 5:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
 
-    
-    
         delete arr;
         arr = nullptr;
         
