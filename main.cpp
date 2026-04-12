@@ -120,8 +120,8 @@ int main() {
         total = arr->sum();
         std::cout << "Sum of array elements: " << total << std::endl;
         // the mean of the array
-        mean_value = arr->mean();
-        std::cout << "Mean of array elements: " << mean_value << std::endl;
+        meanValue = arr->mean();
+        std::cout << "Mean of array elements: " << meanValue << std::endl;
         std::cout << std::endl;
         
         arr->reverseArray();
@@ -250,6 +250,20 @@ int main() {
     std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
     arr->setElement(2, 0);
     std::cout << "After changing index 2 to 0:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
+    
+    std::cout << "Test 2: unsorted -> sorted using setElement()" << std::endl;
+    arr->resizeArray(3);
+    arr->setElement(0, 1);
+    arr->setElement(1, 5);
+    arr->setElement(2, 3);
+    std::cout << "Before change:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->setElement(1, 2);
+    std::cout << "After changing index 1 to 2:" << std::endl;
     arr->printArray();
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
