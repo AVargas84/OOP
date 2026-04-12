@@ -30,13 +30,13 @@ int main() {
     int randomIndex = 8;
     int randomElement = 0;
     int total = 0;
-    int meanValue =0;
+    int meanValue = 0;
     int size = 0;
     int element = 0;
     int badIndex = 0;
     int i = 0;
     int halfSize = 0;
-    int tripleSize =0;
+    int tripleSize = 0;
   
     try {
         arr = new MyArray(-1); // This should throw an exception
