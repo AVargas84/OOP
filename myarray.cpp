@@ -106,6 +106,7 @@ void MyArray::setArray(int value) {
     for (int i = 0; i < size; i++) {
         array[i] = value;
     }
+    sorted = true;
 }
 
 bool MyArray::setRandom(int firstValue, int secondValue) {
