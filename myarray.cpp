@@ -242,7 +242,7 @@ bool MyArray::setElement(int index, int value) {
         if (size <= 1) {
             sorted = true;
         } else if (wasSorted) {
-            stilSorted = true;
+            stillSorted = true;
               
             if (index > 0) {
                 if (array[index -1] > array[index]) {
