@@ -47,7 +47,7 @@ public:
 ******************** */
 
   void setArray(int);
-  bool setElement(int, int);
+  bool setElement(int index, int value);
   bool setRandom(int, int);
   bool resizeArray(int);
     

@@ -28,6 +28,7 @@ MyArray::MyArray(int s) {
     for (int i = 0; i < size; i++) {
         array[i] = 0;
     }
+    sorted = true;
 }
 
 MyArray::~MyArray() {
@@ -55,6 +56,21 @@ int MyArray::getSize() {
   return size;
 }
 
+void MyArray::swap(int* first, int* second) {
+/* *************************
+* This function swaps the values of two integers using
+* pointer parameters.
+*
+* @param (first, second) : pointers to the two integers
+* whose values will be exchanged
+* @return na : na
+* @exception na : na
+* @note na: na
+************************* */
+    int temp = *first;
+    *first = *second;
+    *second = temp;
+}
 void MyArray::printArray() {
 /* *************************
 * This function prints the contents of the array to the
@@ -168,7 +184,7 @@ bool MyArray::getElement(int *iptr, int index) {
     return success;
 }
 
-bool MyArray::setElement(int value, int index) {
+bool MyArray::setElement(int index, int value) {
 /* *************************
 * This function assigns a specified value to an element
 * at a given index in the array.
