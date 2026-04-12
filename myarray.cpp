@@ -1,6 +1,6 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP
+* Assignment: OOP and Sorting
 * Purpose: The file implements the MyArray class functions used
 * by main.cpp
 ******************************************************* */
