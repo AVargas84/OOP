@@ -237,6 +237,23 @@ int main() {
         
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
+        
+    std::cout << "Test 1: sorted -> unsorted using setElement()" << std::endl;
+    arr->resizeArray(5);
+    arr->setElement(0, 1);
+    arr->setElement(1, 2);
+    arr->setElement(2, 3);
+    arr->setElement(3, 4);
+    arr->setElement(4, 5);
+    std::cout << "Before change:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->setElement(2, 0);
+    std::cout << "After changing index 2 to 0:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
+    
         delete arr;
         arr = nullptr;
         
