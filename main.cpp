@@ -188,8 +188,7 @@ int main() {
         }
         std::cout << std::endl;
         
-        int halfSize = size / 2;
-        int tripleSize = 0;
+        halfSize = size / 2;
         
         std::cout << "resizing array to the same size" << std::endl;
         if (arr->resizeArray(size)) {
@@ -198,6 +197,7 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
         }
         
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
         std::cout << "resizing array to 1/2 the size: " << halfSize << std::endl;
@@ -209,6 +209,7 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
         }
         
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
          
         tripleSize = arr->getSize() * 3;
@@ -222,6 +223,7 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
         }
         
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
         std::cout << "resizing array to 0 size:" << std::endl;
@@ -233,6 +235,8 @@ int main() {
             std::cout << "Array failed to resize." << std::endl;
         }
         
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
+        std::cout << std::endl;
         delete arr;
         arr = nullptr;
         
