@@ -405,7 +405,7 @@ bool MyArray::resizeArray(int newSize) {
                     if (array[i] > array[i + 1]) {
                         stillSorted = false;
                     }
-                    i++
+                    i++;
                 }
                 
                 sorted = stillSorted;
@@ -418,7 +418,7 @@ bool MyArray::resizeArray(int newSize) {
                 if (array[i] > array[i + 1]) {
                     stillSorted = false;
                 }
-                i++
+                i++;
             }
             
             sorted = stillSorted;
