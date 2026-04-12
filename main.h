@@ -1,16 +1,16 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: File Reading
+* Assignment: OOP and Sorting
 * Purpose: This file includes the standard libraries and header files
-* required by main.cpp.
+* for by main.cpp.
 ******************************************************* */
 
 #ifndef MAIN_H
 #define MAIN_H
 
 #include <iostream>
-#include <fstream>
-#include <string>
+#include <cstdlib>
+#include <ctime>
 #include "myarray.h"
 
 #endif // MAIN_H
