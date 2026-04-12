@@ -297,6 +297,27 @@ int main() {
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
     
+    
+    std::cout << "Test 5: invalid setElement() index" << std::endl;
+    std::cout << "Before invalid call:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    if (arr->setElement(-1, 99)) {
+        std::cout << "setElement succeeded unexpectedly." << std::endl;
+    } else {
+        std::cout << "setElement failed for index -1 as expected." << std::endl;
+    }
+    if (arr->setElement(arr->getSize(), 99)) {
+        std::cout << "setElement succeeded unexpectedly." << std::endl;
+    } else {
+        std::cout << "setElement failed for out of range index as expected." << std::endl;
+    }
+    std::cout << "After invalid calls:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
+    
+    
         delete arr;
         arr = nullptr;
         
