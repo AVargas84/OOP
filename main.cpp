@@ -372,6 +372,20 @@ int main() {
     arr->printArray();
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
+    
+    std::cout << "Test 10: resizeArray() shrink unsorted -> unsorted" << std::endl;
+    arr->resizeArray(3);
+    arr->setElement(0, 4);
+    arr->setElement(1, 1);
+    arr->setElement(2, 3);
+    std::cout << "Before resize:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->resizeArray(2);
+    std::cout << "After resize to 2:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
 
     
     
