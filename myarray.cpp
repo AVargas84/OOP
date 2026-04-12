@@ -307,7 +307,8 @@ bool MyArray::reverseArray() {
 /* *************************
 * This function reverses the order of elements in the
 * array by swapping elements from the beginning and
-* end toward the center.
+* end toward the center. After reversing, it updates
+* the sorted flag to reflect the new array order.
 *
 * @param na : na
 * @return (bool) : true when the operation completes
@@ -317,15 +318,29 @@ bool MyArray::reverseArray() {
 ************************* */
     int left = 0;
     int right = size - 1;
-    int temp = 0;
     bool success = true;
+    bool stillSorted = true;
+    int i = 0;
     
     for (left = 0; left < size / 2; left++) {
         right = size - 1 - left;
+        swap(&array[left], &array[right]);
+    }
+    
+    if (size <= 1) {
+        sorted = true;
+    } else {
+        stillSorted = true;
+        i = 0;
         
-        temp = array[left];
-        array[left] = array[right];
-        array[right] = temp;
+        while (i < size -1 && stillSorted) {
+            if (array[i] > array[i + 1]) {
+                stillSorted = false;
+            }
+            i++;
+        }
+        
+        sorted = stillSorted;
     }
     
     return success;
