@@ -1,13 +1,11 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: Classes and Objects
-* Purpose: This program demonstrates object oriented programming concepts in C++ by 
-* implementing a custom MyArray class. The program dynamically creates an
-* integer array using a constructor, performs operations on the array including
-* setting values, generating random numbers, retrieving and modifying elements,
-* calculating the sum and mean, reversing the array, using overloaded
-* getElement methods with exception handling and pointer parameters, resizing
-* the array, and displaying the results.
+* Assignment: OOP and Sorting
+* Purpose: This program demonstrates object oriented programming
+* concepts in C++ by implementing and testing a custom MyArray
+* class. The program tests constructors, exception handling,
+* overloaded methods, array modification, random values,
+* resizing, reversing, sorting, and sorted status tracking.
 ******************************************************* */
 
 #include "main.h"
@@ -93,7 +91,7 @@ int main() {
         lastElement = arr->getElement(arr->getSize() - 1);
         std::cout << "Last element: " << lastElement << std::endl;
 
-        randomIndex = arr->getElement(randomIndex);
+        randomElement = arr->getElement(randomIndex);
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
    
