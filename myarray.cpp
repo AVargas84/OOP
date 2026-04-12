@@ -350,7 +350,9 @@ bool MyArray::resizeArray(int newSize) {
 /* *************************
 * This function resizes the array to a new specified size.
 * It allocates new dynamic memory, copies existing elements,
-* and initializes any new elements to zero.
+* and initializes any new elements to zero. After resizing,
+* it updates the sorted flag to reflect whether the array
+* is currently in ascending order.
 *
 * @param (newSize) : the new size of the array
 * @return (bool) : true if resize is successful, false if
@@ -359,10 +361,16 @@ bool MyArray::resizeArray(int newSize) {
 * @note Releases old memory to prevent memory leaks
 ************************* */
     bool resized = false;
+    bool wasSorted = false;
+    bool stillSorted = true;
     int* newArray = nullptr;
     int elementsToCopy = 0;
+    int oldSize = 0;
+    int i = 0;
     
     if (newSize >= 1 && newSize != size) {
+        wasSorted = sorted;
+        oldSize = size;
         newArray = new int[newSize];
         
         if (newSize < size) {
@@ -371,11 +379,11 @@ bool MyArray::resizeArray(int newSize) {
             elementsToCopy = size;
         }
         
-        for (int i = 0; i < elementsToCopy; i++) {
+        for (i = 0; i < elementsToCopy; i++) {
             newArray[i] = array[i];
         }
         
-        for (int i = elementsToCopy; i < newSize; i++) {
+        for (i = elementsToCopy; i < newSize; i++) {
             newArray[i] = 0;
         }
         
@@ -383,6 +391,38 @@ bool MyArray::resizeArray(int newSize) {
         array = newArray;
         size = newSize;
         resized = true;
+        
+        if (size <= 1) {
+            sorted = true;
+        } else if (newSize < oldSize) {
+            if (wasSorted) {
+                sorted = true;
+            } else {
+                stillSorted = true;
+                i = 0;
+                
+                while (i < size -1 && stillSorted) {
+                    if (array[i] > array[i + 1]) {
+                        stillSorted = false;
+                    }
+                    i++
+                }
+                
+                sorted = stillSorted;
+            }
+        } else {
+            stillSorted = true;
+            i = 0;
+            
+            while (i < size -1 && stillSorted) {
+                if (array[i] > array[i + 1]) {
+                    stillSorted = false;
+                }
+                i++
+            }
+            
+            sorted = stillSorted;
+        }           
     }
     
     return resized;
