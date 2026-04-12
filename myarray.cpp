@@ -246,6 +246,7 @@ bool MyArray::setElement(int index, int value) {
               
             if (index > 0) {
                 if (array[index -1] > array[index]) {
+                    stillSorted = false;
                 }
             }
             if (index < size -1 && stillSorted) {
