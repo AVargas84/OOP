@@ -138,13 +138,11 @@ int MyArray::getElement(int index) {
 * @exception (int) : throws the index if it is out of range
 * @note Uses exception handling to avoid ambiguous return values
 ************************* */
-   
    if (index < 0 || index >= size) {
       throw index;
   } 
 
   return array[index];
-  
 }
 
 bool MyArray::getElement(int *iptr, int index) {

@@ -1,13 +1,16 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP
-* Purpose: myarray.h includes standard libraries required by myarray.cpp
+* Assignment: OOP and Sorting
+* Purpose: Defines the MyArray class and  its members.
 ******************************************************* */
 
 #ifndef MYARRAY_H
 #define MYARRAY_H
+
 #include <iostream>
-#include <cstdlib>
+#include <fstream>
+#include <string>
+#include <cctype>
 
 class MyArray {
 
@@ -18,6 +21,8 @@ private:
 
   int* array;
   int size;
+  bool sorted;
+  void swap(int*, int*);
 
 public:
 
@@ -35,6 +40,7 @@ public:
   int getSize();
   int getElement(int);
   bool getElement(int*, int);
+  bool getSorted();
     
 /* *****************
 * Setters/Mutators
@@ -52,6 +58,7 @@ public:
   bool reverseArray();
   int sum();
   int mean();
+  void sort();
     
 /* ****************
 * Printing method
