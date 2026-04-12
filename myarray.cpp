@@ -428,4 +428,34 @@ bool MyArray::resizeArray(int newSize) {
     return resized;
 }
   
-    
+void MyArray::sort() {
+/* *************************
+* This function sorts the array in ascending order using
+* bubble sort. If the array is already sorted, no action
+* is taken. The algorithm uses early stopping so that
+* unnecessary passes are avoided once the array is sorted.
+*
+* @param na : na
+* @return na : na
+* @exception na : na
+* @note na : na
+************************* */
+    bool swapped = true;
+    int i = 0;
+    int j = 0;
+
+    if (!sorted) {
+        for (i = 0; i < size - 1 && swapped; i++) {
+            swapped = false;
+
+            for (j = 0; j < size - i - 1; j++) {
+                if (array[j] > array[j + 1]) {
+                    swap(&array[j], &array[j + 1]);
+                    swapped = true;
+                }
+            }
+        }
+
+        sorted = true;
+    }
+}
