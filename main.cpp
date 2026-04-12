@@ -27,6 +27,18 @@ int main() {
     srand(static_cast<unsigned int>(time(nullptr)));
 
     MyArray *arr = nullptr; // create outside try/catch scope
+    int firstElement = 0;
+    int lastElement = 0;
+    int randomIndex = 8;
+    int randomElement = 0;
+    int total = 0;
+    int meanValue =0;
+    int size = 0;
+    int element = 0;
+    int badIndex = 0;
+    int i = 0;
+    int halfSize = 0;
+    int tripleSize =0;
   
     try {
         arr = new MyArray(-1); // This should throw an exception
@@ -38,86 +50,92 @@ int main() {
         arr = new MyArray(10);
         std::cout << "Array of size " << arr->getSize() << " created." << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
         arr->setArray(50);
         std::cout << "Array after setting all elements to 50:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
      
         arr->setRandom(-2, 4);
         std::cout << "Array after setting random values from -2 to 4:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
 
         //attempt to set to random numbers 3 to 3
         arr->setRandom(3, 3);
         std::cout << "Array after setting random values from 3 to 3:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
         //attempt to set to random numbers 10 to 1
         arr->setRandom(10, 1);
         std::cout << "Array after setting random values from 10 to 1:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
 
         //attempt to set to random numbers 1 to 100
         arr->setRandom(1, 100);
         std::cout << "Array after setting random values from 1 to 100:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
   
-        int firstElement = arr->getElement(0);
+        firstElement = arr->getElement(0);
         std::cout << "First element: " << firstElement << std::endl;
 
         // get the last element
-        int lastElement = arr->getElement(arr->getSize() - 1);
+        lastElement = arr->getElement(arr->getSize() - 1);
         std::cout << "Last element: " << lastElement << std::endl;
 
-        // get element 8
-        int randomIndex = 8; // ensures index is 8
-        int randomElement = arr->getElement(randomIndex);
+        randomIndex = arr->getElement(randomIndex);
         std::cout << "Random element at index " << randomIndex << ": " << randomElement << std::endl;
         std::cout << std::endl;
    
-        arr->setElement(999, 0);
+        arr->setElement(0, 999);
         std::cout << "Array after setting first element to 999:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
 
         // set the last element to 888
-        arr->setElement(888, arr->getSize() - 1);
+        arr->setElement(arr->getSize() -1, 888);
         std::cout << "Array after setting last element to 888:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
 
         //set element at index 8 to 777
-        arr->setElement(777, randomIndex);
+        arr->setElement(randomIndex, 777);
         std::cout << "Array after setting element at index " << randomIndex << " to 777:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
     
-        int total = arr->sum();
+        total = arr->sum();
         std::cout << "Sum of array elements: " << total << std::endl;
         // the mean of the array
-        int mean_value = arr->mean();
+        mean_value = arr->mean();
         std::cout << "Mean of array elements: " << mean_value << std::endl;
         std::cout << std::endl;
         
         arr->reverseArray();
         std::cout << "Array after reversing:" << std::endl;
         arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
         
         std::cout << "Testing new and/or modified code..." << std::endl;
         std::cout << std::endl;
         
-        int size = arr->getSize();
-        int element = 0;
-        int badIndex = static_cast<int>(size * 1.5);
-        int i = 0;
+        size = arr->getSize();
+        badIndex = static_cast<int>(size * 1.5);
         
         std::cout << "printing the array element by element using int getElement(int);"
         << std::endl;
