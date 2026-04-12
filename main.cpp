@@ -333,6 +333,16 @@ int main() {
     std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
     std::cout << std::endl;
 
+    std::cout << "Test 7: sort() on already sorted array" << std::endl;
+    std::cout << "Before second sort:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag before: " << arr->getSorted() << std::endl;
+    arr->sort();
+    std::cout << "After second sort:" << std::endl;
+    arr->printArray();
+    std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
+    std::cout << std::endl;
+
     
     
         delete arr;
