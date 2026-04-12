@@ -112,7 +112,9 @@ void MyArray::setArray(int value) {
 bool MyArray::setRandom(int firstValue, int secondValue) {
 /* *************************
 * This function fills the array with random integers within
-* a specified range defined by two values.
+* a specified range defined by two values. After populating
+* the array, it determines whether the array is sorted and
+* updates the sorted flag accordingly.
 *
 * @param (firstValue, secondValue) : two integers defining
 * the inclusive range for random number generation
@@ -124,6 +126,8 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
     int high = 0;
     int range = 0;
     bool success = true;
+    bool stillSorted = true;
+    int i = 0;
     
     if (firstValue == secondValue) {
         setArray(firstValue);
@@ -141,9 +145,23 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
         for (int i = 0; i < size; i++) {
             array[i] = rand() % range + low;
         }
+        
+        if (size <= 1) {
+            sorted = true;
+        } else {
+            stillSorted = true;
+            i = 0;
+            
+            while (i < size -1 && stillSorted) {
+                if (array[i] > array[i + 1]) {
+                    stillSorted = false;
+                }
+                i++;
+            }
+            sorted = stillSorted;
+          }
     }
-    return success;
-    
+    return success;  
 }
 int MyArray::getElement(int index) {
 /* *************************
@@ -200,22 +218,56 @@ bool MyArray::getSorted() {
 bool MyArray::setElement(int index, int value) {
 /* *************************
 * This function assigns a specified value to an element
-* at a given index in the array.
+* at a given index in the array. After assigning the value,
+* it updates the sorted flag to reflect whether the array
+* is currently in ascending order.
 *
-* @param (value, index) : integer value to assign and the
-* index where the value should be stored
+* @param (index, value) : index where the value should be
+* stored and the integer value to assign
 * @return (bool) : true if the index is valid and the value
 * was assigned, otherwise false
 * @exception na : na
 * @note na : na
 ************************* */
     bool success = false;
+    bool wasSorted = false;
+    bool stillSorted = true;
+    int i = 0;
     
     if (index >= 0 && index < size) {
+        wasSorted = sorted;
         array[index] = value;
         success = true;
-    }
-    
+        
+        if (size <= 1) {
+            sorted = true;
+        } else if (wasSorted) {
+            stilSorted = true;
+              
+            if (index > 0) {
+                if (array[index -1] > array[index]) {
+                }
+            }
+            if (index < size -1 && stillSorted) {
+                if (array[index] > array[index +1]) {
+                    stillSorted = false;
+                }
+            }
+            
+            sorted = stillSorted;
+        } else {
+            stillSorted = true;
+            i = 0;
+            
+            while (i < size -1 && stillSorted) {
+              if (array[i] > array[i + 1]) {
+                  stillSorted = false;
+              }
+              i++;
+            }
+            sorted = stillSorted;
+          }
+        }
     return success;
 }
 
@@ -248,7 +300,7 @@ int MyArray::mean() {
 * @exception na : na
 * @note na : na
 ************************* */
-  return sum()/size; 
+  return sum() / size; 
 }
 
 bool MyArray::reverseArray() {
