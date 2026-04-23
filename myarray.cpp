@@ -1,6 +1,6 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP and Sorting
+* Assignment: OPP, Sorting, and Searching
 * Purpose: The file implements the MyArray class functions used
 * by main.cpp
 ******************************************************* */
@@ -70,6 +70,15 @@ void MyArray::swap(int* first, int* second) {
 }
 
 void MyArray::updateSorted() {
+/* *************************
+* This function updates the sorted flag to indicate
+* whether the array is currently in ascending order.
+*
+* @param na : na
+* @return na : na
+* @exception na : na
+* @note na: na
+************************* */
     bool stillSorted = true;
     int i = 0;
     
@@ -215,6 +224,7 @@ bool MyArray::getSorted() {
 ************************* */
     return sorted;
 }
+
 bool MyArray::setElement(int index, int value) {
 /* *************************
 * This function assigns a specified value to an element
@@ -389,6 +399,16 @@ void MyArray::sort() {
 }
     
 int MyArray::findElement(int value) {
+/* *************************
+* This function searches for a value in the array.
+* It determines whether to use linear or binary search
+* based on the sorted flag.
+*
+* @param (value) : value to search for
+* @return (int) : index of the found element or -1 if not found
+* @exception na : na
+* @note na: na
+************************* */
     int index = -1;
     
     if (sorted) {
@@ -400,6 +420,15 @@ int MyArray::findElement(int value) {
 }
 
 int MyArray::linearSearch(int value) {
+/* *************************
+* This function performs a linear search on the array
+* by checking each element sequentially.
+*
+* @param (value) : value to search for
+* @return (int) : index of the found element or -1 if not found
+* @exception na : na
+* @note na: na
+************************* */
     int index = -1;
     int i = 0;
     
@@ -413,6 +442,16 @@ int MyArray::linearSearch(int value) {
 }
 
 int MyArray::binarySearch(int value, int left, int right) {
+/* *************************
+* This function performs a recursive binary search on 
+* a stored array.
+*
+* @param (value, left, right) : value to search for and
+* current bounds of the search range.
+* @return (int) : index of the found element or -1 if not found
+* @exception na : na
+* @note na: na
+************************* */
     int result = -1;
     int middle = 0;
     
