@@ -1,64 +1,46 @@
-# 📦😺 OOP and Sorting
+# 📦 😺 🔎 MYARRAY Class - OOP, Sorting, and Searching
 
 ## 📝 Purpose
 
-This project implements a custom dynamic array class in C++ called `MyArray`. The program demonstrates object-oriented programming concepts including encapsulation, dynamic memory management, and method design. The class supports array manipulation, sorting, and tracking whether the array is sorted.
+This project implements a custom dynamic array class in C++ called `MyArray`. The program demonstrates object-oriented programming concepts including encapsulation, dynamic memory management, sorting, and searching. The class supports both **linear search** and **recursive binary search**, automatically selecting the appropriate method based on whether the array is sorted.
 
 ### ✅ Features
 
 - Dynamic memory allocation using `new[]`
 - Destructor for memory cleanup
-- Class encapsulation using private attributes
-- Constructor validation with exception handling
-- Array initialization and modification
-- Random number generation with specified range
-- Accessing and updating individual elements
-- Overloaded `getElement` methods
-- Pointer based element retrieval
-- Sum and mean
-- Array reversal using element swapping
-- Dynamic array resizing
-- Output formatting using a dedicated print function
+- Class encapsulation using private attributes and public methods
+- Exception handling in constructor and element access
 
-## 🔄 Sorting and Sorted Tracking
+### Array Operations
+- `setArray`, `setElement`, `setRandom`
+- `reverseArray`, `resizeArray`
 
-- `sort()` – sorts the array using an optimized bubble sort algorithm with early stopping
-- `swap(int*, int*)` – helper function used during sorting
-- `bool sorted` – tracks whether the array is in ascending order
-- `getSorted()` – returns the sorted status of the array
+### Sorting
+- Bubble sort with early stopping (`sort`)
+- Uses a `sorted` flag to track array order
 
-The sorted flag is automatically updated after:
-- `setArray()`
-- `setElement()`
-- `setRandom()`
-- `resizeArray()`
-- `reverseArray()`
-- `sort()`
- 
+### Searching
+- `findElement(int)`:
+ - Linear search (unsorted arrays)
+ - Recursive binary search (sorted arrays)
+- Returns index or `-1` if not found
+
 ---
 
 ## 🧪 Testing 
 
 Additional testing was implemented to verify sorted-state behavior:
 
-### setElement() Transition Cases
-- Sorted -> Unsorted
-- Unsorted -> Sorted
-- Sorted -> Sorted
-- Unsorted -> Unsorted
-
-### sort()
-- Sorting an unsorted array
-- Calling sort on an already sorted array
-
-### resizeArray()
-- Shrinking sorted arrays
-- Shrinking unsorted arrays (becoming sorted or not)
-- Growing arrays and verifying sorted status
-
-Each test displays:
-- Array contents
-- Sorted flag status
+`main.cpp` includes test for:
+- Constructor and exception handling
+- Array operations and resizing
+- Sorted/unsorted state transitions
+- Sorting behavior
+- Searching:
+ - Found (first, middle, last)
+ - Not Found
+ - Unsorted vs sorted arrays
+ - Single-element edge case
 
 ---
 
@@ -89,16 +71,14 @@ Run the program with:
 
 ### ⏩ Expected Output
 
-- The size of the created array
-- The array contents after each operation
-- Individual element values retrieved from the array
-- Exception handling for invalid index access
-- Pointer based element retrieval results
-- The calculated sum and mean
-- The array contents after being reversed
-- The array contents after resizing operations
+- Array size and contents after each operation
+- Element access and exception handling for invalid indices
+- Results of array modifications (set, reverse, resize)
 - Sorted flag status after operations
 - Results of sorting operations
+- Results of searching:
+ - Index of found elements
+ - `-1` for values not found
 
 ### ❗ Executable not found
 
