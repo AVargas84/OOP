@@ -25,10 +25,7 @@ MyArray::MyArray(int s) {
     size = s;
     array = new int[size];
     
-    for (int i = 0; i < size; i++) {
-        array[i] = 0;
-    }
-    sorted = true;
+    setArray(0);
 }
 
 MyArray::~MyArray() {
@@ -71,6 +68,24 @@ void MyArray::swap(int* first, int* second) {
     *first = *second;
     *second = temp;
 }
+
+void MyArray::updateSorted() {
+    bool stillSorted = true;
+    int i = 0;
+    
+    if (size <= 1) {
+        sorted = true;
+    } else {
+        for (i = 0; i < size -1 && stillSorted; i++) {
+            if (array[i] > array[i + 1]) {
+                stillSorted = false;
+            }
+        }
+        
+        sorted = stillSorted;
+    }
+}
+
 void MyArray::printArray() {
 /* *************************
 * This function prints the contents of the array to the
@@ -126,8 +141,6 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
     int high = 0;
     int range = 0;
     bool success = true;
-    bool stillSorted = true;
-    int i = 0;
     
     if (firstValue == secondValue) {
         setArray(firstValue);
@@ -146,20 +159,7 @@ bool MyArray::setRandom(int firstValue, int secondValue) {
             array[i] = rand() % range + low;
         }
         
-        if (size <= 1) {
-            sorted = true;
-        } else {
-            stillSorted = true;
-            i = 0;
-            
-            while (i < size -1 && stillSorted) {
-                if (array[i] > array[i + 1]) {
-                    stillSorted = false;
-                }
-                i++;
-            }
-            sorted = stillSorted;
-          }
+        updateSorted();
     }
     return success;  
 }
@@ -230,45 +230,13 @@ bool MyArray::setElement(int index, int value) {
 * @note na : na
 ************************* */
     bool success = false;
-    bool wasSorted = false;
-    bool stillSorted = true;
-    int i = 0;
     
     if (index >= 0 && index < size) {
-        wasSorted = sorted;
         array[index] = value;
         success = true;
-        
-        if (size <= 1) {
-            sorted = true;
-        } else if (wasSorted) {
-            stillSorted = true;
-              
-            if (index > 0) {
-                if (array[index -1] > array[index]) {
-                    stillSorted = false;
-                }
-            }
-            if (index < size -1 && stillSorted) {
-                if (array[index] > array[index +1]) {
-                    stillSorted = false;
-                }
-            }
-            
-            sorted = stillSorted;
-        } else {
-            stillSorted = true;
-            i = 0;
-            
-            while (i < size -1 && stillSorted) {
-              if (array[i] > array[i + 1]) {
-                  stillSorted = false;
-              }
-              i++;
-            }
-            sorted = stillSorted;
-          }
-        }
+        updateSorted();
+    }
+    
     return success;
 }
 
@@ -320,29 +288,13 @@ bool MyArray::reverseArray() {
     int left = 0;
     int right = size - 1;
     bool success = true;
-    bool stillSorted = true;
-    int i = 0;
     
     for (left = 0; left < size / 2; left++) {
         right = size - 1 - left;
         swap(&array[left], &array[right]);
     }
     
-    if (size <= 1) {
-        sorted = true;
-    } else {
-        stillSorted = true;
-        i = 0;
-        
-        while (i < size -1 && stillSorted) {
-            if (array[i] > array[i + 1]) {
-                stillSorted = false;
-            }
-            i++;
-        }
-        
-        sorted = stillSorted;
-    }
+    updateSorted();
     
     return success;
 }
@@ -363,69 +315,44 @@ bool MyArray::resizeArray(int newSize) {
 ************************* */
     bool resized = false;
     bool wasSorted = false;
-    bool stillSorted = true;
     int* newArray = nullptr;
     int elementsToCopy = 0;
     int oldSize = 0;
     int i = 0;
-    
+
     if (newSize >= 1 && newSize != size) {
         wasSorted = sorted;
         oldSize = size;
         newArray = new int[newSize];
-        
+
         if (newSize < size) {
             elementsToCopy = newSize;
         } else {
             elementsToCopy = size;
         }
-        
+
         for (i = 0; i < elementsToCopy; i++) {
             newArray[i] = array[i];
         }
-        
+
         for (i = elementsToCopy; i < newSize; i++) {
             newArray[i] = 0;
         }
-        
+
         delete[] array;
         array = newArray;
         size = newSize;
         resized = true;
-        
+
         if (size <= 1) {
             sorted = true;
-        } else if (newSize < oldSize) {
-            if (wasSorted) {
-                sorted = true;
-            } else {
-                stillSorted = true;
-                i = 0;
-                
-                while (i < size -1 && stillSorted) {
-                    if (array[i] > array[i + 1]) {
-                        stillSorted = false;
-                    }
-                    i++;
-                }
-                
-                sorted = stillSorted;
-            }
+        } else if (newSize < oldSize && wasSorted) {
+            sorted = true;
         } else {
-            stillSorted = true;
-            i = 0;
-            
-            while (i < size -1 && stillSorted) {
-                if (array[i] > array[i + 1]) {
-                    stillSorted = false;
-                }
-                i++;
-            }
-            
-            sorted = stillSorted;
-        }           
+            updateSorted();
+        }
     }
-    
+
     return resized;
 }
   
