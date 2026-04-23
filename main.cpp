@@ -37,6 +37,8 @@ int main() {
     int i = 0;
     int halfSize = 0;
     int tripleSize = 0;
+    int foundIndex = -1;
+    int searchValue = 0;
   
     try {
         arr = new MyArray(-1); // This should throw an exception
@@ -412,7 +414,29 @@ int main() {
         arr->printArray();
         std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
-
+        
+        std::cout << "Test 13: findElement() on unsorted array" << std::endl;
+        arr->resizeArray(5);
+        arr->setElement(0, 40);
+        arr->setElement(1, 10);
+        arr->setElement(2, 30);
+        arr->setElement(4, 20);
+        std::cout << "Array contents:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
+        
+        searchValue = 30;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for " << searchValue << ": index = " << foundIndex
+        std::endl;
+        
+        searchValue = 99;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for " << searchValue << ": index = " << foundIndex
+        std::endl;
+        std::cout << std::endl;
+        
+        
         delete arr;
         arr = nullptr;
         
