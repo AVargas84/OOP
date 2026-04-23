@@ -485,4 +485,22 @@ int MyArray::linearSearch(int value) {
     return index;
 }
 
+int MyArray::binarySearch(int value, int left, int right) {
+    int result = -1;
+    int middle = 0;
+    
+    if (left <= right) {
+        middle = (left + right) / 2;
+        
+        if (array[middle] == value) {
+            result = middle;
+        } else if (value < array[middle]) {
+            result = binarySearch(value, left, middle -1);
+        } else {
+            result = binarySearch(value, middle + 1, right);
+        }
+    }
+    
+    return result;
+}
 
