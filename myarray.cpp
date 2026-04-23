@@ -472,3 +472,17 @@ int MyArray::findElement(int value) {
     return index;
 }
 
+int MyArray::linearSearch(int value) {
+    int index = -1;
+    int i = 0;
+    
+    for (i = 0; i < size && index == -1; i++) {
+        if (array[i] == value) {
+            index = i;
+        }
+    }
+    
+    return index;
+}
+
+
