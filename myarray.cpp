@@ -459,6 +459,8 @@ void MyArray::sort() {
 
         sorted = true;
     }
+}
+    
 int MyArray::findElement(int value) {
     int index = -1;
     
@@ -469,3 +471,4 @@ int MyArray::findElement(int value) {
     }
     return index;
 }
+
