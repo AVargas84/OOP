@@ -20,6 +20,8 @@ private:
   int size;
   bool sorted;
   void swap(int*, int*);
+  int linearSearch(int);
+  int binarySearch(int, int, int);
 
 public:
 
@@ -56,6 +58,7 @@ public:
   int sum();
   int mean();
   void sort();
+  int findElement(int);
     
 /* ****************
 * Printing method
