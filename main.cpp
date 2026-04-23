@@ -428,12 +428,39 @@ int main() {
         searchValue = 30;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
-        std::endl;
+        << std::endl;
         
         searchValue = 99;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
-        std::endl;
+        << std::endl;
+        std::cout << std::endl;
+        
+        std::cout << "Test 14: findElement() on sorted array" << std::endl;
+        arr->sort();
+        std::cout << "Array contents after sort:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
+        
+        searchValue = 10;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for first element " << searchValue
+                  << ": index = " << foundIndex << std::endl;
+                  
+        searchValue = 30;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for middle element " << searchValue
+                  << ": index = " << foundIndexs << std::endl;
+                  
+        searchValue = 50;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for last element " << searchValue
+                  << ": index = " << foundIndex << std::endl;
+                  
+        searchValue = 99;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for missing element " << searchValue
+                  << ": index = " << foundIndex << std::endl;
         std::cout << std::endl;
         
         
