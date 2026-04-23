@@ -20,6 +20,7 @@ private:
   int size;
   bool sorted;
   void swap(int*, int*);
+  void updateSorted();
   int linearSearch(int);
   int binarySearch(int, int, int);
 
