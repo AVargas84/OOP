@@ -420,11 +420,11 @@ int main() {
         
         std::cout << "Test 13: findElement() on unsorted array" << std::endl;
         arr->resizeArray(5);
-        arr->setElement(0, 5);
-        arr->setElement(1, 15);
+        arr->setElement(0, 35);
+        arr->setElement(1, 5);
         arr->setElement(2, 25);
-        arr->setElement(3, 35);
-        arr->setElement(4, 45);
+        arr->setElement(3, 45);
+        arr->setElement(4, 15);
         std::cout << "Array contents:" << std::endl;
         arr->printArray();
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
@@ -474,7 +474,7 @@ int main() {
         arr->printArray();
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         
-        searchValue = 83;
+        searchValue = 42;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
                   << std::endl;
