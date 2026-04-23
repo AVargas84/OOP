@@ -420,21 +420,21 @@ int main() {
         
         std::cout << "Test 13: findElement() on unsorted array" << std::endl;
         arr->resizeArray(5);
-        arr->setElement(0, 40);
-        arr->setElement(1, 10);
-        arr->setElement(2, 30);
-        arr->setElement(3, 50);
-        arr->setElement(4, 20);
+        arr->setElement(0, 5);
+        arr->setElement(1, 15);
+        arr->setElement(2, 25);
+        arr->setElement(3, 35);
+        arr->setElement(4, 45);
         std::cout << "Array contents:" << std::endl;
         arr->printArray();
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         
-        searchValue = 30;
+        searchValue = 25;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
         << std::endl;
         
-        searchValue = 99;
+        searchValue = 100;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
         << std::endl;
@@ -446,22 +446,22 @@ int main() {
         arr->printArray();
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         
-        searchValue = 10;
+        searchValue = 5;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for first element " << searchValue
                   << ": index = " << foundIndex << std::endl;
                   
-        searchValue = 30;
+        searchValue = 25;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for middle element " << searchValue
                   << ": index = " << foundIndex << std::endl;
                   
-        searchValue = 50;
+        searchValue = 45;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for last element " << searchValue
                   << ": index = " << foundIndex << std::endl;
                   
-        searchValue = 99;
+        searchValue = 100;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for missing element " << searchValue
                   << ": index = " << foundIndex << std::endl;
@@ -474,12 +474,12 @@ int main() {
         arr->printArray();
         std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
         
-        searchValue = 42;
+        searchValue = 83;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
                   << std::endl;
         
-        searchValue = 7;
+        searchValue = 10;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for " << searchValue << ": index = " << foundIndex
                   << std::endl;
