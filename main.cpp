@@ -450,7 +450,7 @@ int main() {
         searchValue = 30;
         foundIndex = arr->findElement(searchValue);
         std::cout << "Searching for middle element " << searchValue
-                  << ": index = " << foundIndexs << std::endl;
+                  << ": index = " << foundIndex << std::endl;
                   
         searchValue = 50;
         foundIndex = arr->findElement(searchValue);
