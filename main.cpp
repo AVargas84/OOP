@@ -415,6 +415,9 @@ int main() {
         std::cout << "Sorted flag after: " << arr->getSorted() << std::endl;
         std::cout << std::endl;
         
+        std::cout << "Testing new search test code..." << std::endl;
+        std::cout << std::endl;
+        
         std::cout << "Test 13: findElement() on unsorted array" << std::endl;
         arr->resizeArray(5);
         arr->setElement(0, 40);
@@ -473,7 +476,7 @@ int main() {
         
         searchValue = 42;
         foundIndex = arr->findElement(searchValue);
-        std::cout << "searching for " << searchValue << ": index = " << foundIndex
+        std::cout << "Searching for " << searchValue << ": index = " << foundIndex
                   << std::endl;
         
         searchValue = 7;
