@@ -459,4 +459,13 @@ void MyArray::sort() {
 
         sorted = true;
     }
+int MyArray::findElement(int value) {
+    int index = -1;
+    
+    if (sorted) {
+        index = binarySearch(value, 0, size -1);
+    } else {
+        index = linearSearch(value);
+    }
+    return index;
 }
