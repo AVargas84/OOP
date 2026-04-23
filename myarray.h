@@ -1,6 +1,6 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP and Sorting
+* Assignment: OPP, Sorting, and Searching
 * Purpose: Defines the MyArray class and  its members.
 ******************************************************* */
 
