@@ -420,6 +420,7 @@ int main() {
         arr->setElement(0, 40);
         arr->setElement(1, 10);
         arr->setElement(2, 30);
+        arr->setElement(3, 50);
         arr->setElement(4, 20);
         std::cout << "Array contents:" << std::endl;
         arr->printArray();
