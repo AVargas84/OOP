@@ -463,6 +463,22 @@ int main() {
                   << ": index = " << foundIndex << std::endl;
         std::cout << std::endl;
         
+        std::cout << "Test 15: findElement() on single element array" << std::endl;
+        arr->resizeArray(1);
+        arr->setElement(0, 42);
+        std::cout << "Array contents:" << std::endl;
+        arr->printArray();
+        std::cout << "Sorted flag: " << arr->getSorted() << std::endl;
+        
+        searchValue = 42;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "searching for " << searchValue << ": index = " << foundIndex
+                  << std::endl;
+        
+        searchValue = 7;
+        foundIndex = arr->findElement(searchValue);
+        std::cout << "Searching for " << searchValue << ": index = " << foundIndex
+                  << std::endl;
         
         delete arr;
         arr = nullptr;
