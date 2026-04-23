@@ -1,11 +1,12 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP and Sorting
+* Assignment: OOP, Sorting, and Searching
 * Purpose: This program demonstrates object oriented programming
 * concepts in C++ by implementing and testing a custom MyArray
 * class. The program tests constructors, exception handling,
 * overloaded methods, array modification, random values,
-* resizing, reversing, sorting, and sorted status tracking.
+* resizing, reversing, sorting, and sorted status tracking,
+* and searching using both linear and recursive binary search.
 ******************************************************* */
 
 #include "main.h"
