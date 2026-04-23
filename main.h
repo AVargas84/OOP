@@ -1,6 +1,6 @@
 /* *****************************************************
 * Name: Adrian Vargas
-* Assignment: OOP and Sorting
+* Assignment: OPP, Sorting, and Searching
 * Purpose: This file includes the standard libraries and header files
 * for by main.cpp.
 ******************************************************* */
