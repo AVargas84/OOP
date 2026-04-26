@@ -80,19 +80,14 @@ void MyArray::updateSorted() {
 * @note na: na
 ************************* */
     bool stillSorted = true;
-    int i = 0;
     
-    if (size <= 1) {
-        sorted = true;
-    } else {
-        for (i = 0; i < size -1 && stillSorted; i++) {
-            if (array[i] > array[i + 1]) {
-                stillSorted = false;
-            }
+    for (int i = 0; i < size - 1 && stillSorted; i++) {
+        if (array[i] > array[i + 1]) {
+            stillSorted = false;
         }
-        
-        sorted = stillSorted;
     }
+        
+    sorted = stillSorted;
 }
 
 void MyArray::printArray() {
@@ -354,9 +349,7 @@ bool MyArray::resizeArray(int newSize) {
         size = newSize;
         resized = true;
 
-        if (size <= 1) {
-            sorted = true;
-        } else if (newSize < oldSize && wasSorted) {
+        if (newSize < oldSize && wasSorted) {
             sorted = true;
         } else {
             updateSorted();
@@ -412,7 +405,7 @@ int MyArray::findElement(int value) {
     int index = -1;
     
     if (sorted) {
-        index = binarySearch(value, 0, size -1);
+        index = binarySearch(value, 0, size - 1);
     } else {
         index = linearSearch(value);
     }
@@ -430,9 +423,8 @@ int MyArray::linearSearch(int value) {
 * @note na: na
 ************************* */
     int index = -1;
-    int i = 0;
     
-    for (i = 0; i < size && index == -1; i++) {
+    for (int i = 0; i < size && index == -1; i++) {
         if (array[i] == value) {
             index = i;
         }
@@ -444,7 +436,7 @@ int MyArray::linearSearch(int value) {
 int MyArray::binarySearch(int value, int left, int right) {
 /* *************************
 * This function performs a recursive binary search on 
-* a stored array.
+* a sorted array.
 *
 * @param (value, left, right) : value to search for and
 * current bounds of the search range.
@@ -461,7 +453,7 @@ int MyArray::binarySearch(int value, int left, int right) {
         if (array[middle] == value) {
             result = middle;
         } else if (value < array[middle]) {
-            result = binarySearch(value, left, middle -1);
+            result = binarySearch(value, left, middle - 1);
         } else {
             result = binarySearch(value, middle + 1, right);
         }
